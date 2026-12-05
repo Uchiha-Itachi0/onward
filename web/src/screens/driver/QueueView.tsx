@@ -1,6 +1,8 @@
 import type { BoardView, DriverView, PoolView } from '@onward/shared'
 import { lineColor } from '../board/stations'
+import type { DriverIdentity } from '../../lib/identity'
 import type { DriverCopy } from './copy'
+import { PermitCard } from './PermitCard'
 
 const QUEUE_DOTS = 6
 const DEMAND_ROWS = 4
@@ -13,6 +15,8 @@ interface QueueViewProps {
   busy: boolean
   today: { rides: number; rupees: number }
   onLeave: () => void
+  auth: DriverIdentity
+  onDriver: (d: DriverView) => void
 }
 
 interface AreaDemand {
@@ -31,7 +35,7 @@ function demandByArea(pools: readonly PoolView[]): AreaDemand[] {
     .slice(0, DEMAND_ROWS)
 }
 
-export function QueueView({ t, driver, board, dim, busy, today, onLeave }: QueueViewProps) {
+export function QueueView({ t, driver, board, dim, busy, today, onLeave, auth, onDriver }: QueueViewProps) {
   const position = driver.position
   const inLine = driver.status === 'queued' || driver.status === 'offered'
   return (
@@ -45,6 +49,7 @@ export function QueueView({ t, driver, board, dim, busy, today, onLeave }: Queue
       <QueueDots driver={driver} queue={board?.queue ?? []} />
       {today.rides > 0 && <div className="d-queue__today mono">{t.today(today.rides, today.rupees)}</div>}
       <NextTrain t={t} board={board} />
+      <PermitCard t={t} driver={driver} auth={auth} onDriver={onDriver} />
       {inLine && (
         <button className="d-btn d-btn--ghost d-queue__leave" onClick={onLeave} disabled={busy}>
           {t.leave}
@@ -85,6 +90,7 @@ function NextTrain({ t, board }: { t: DriverCopy; board: BoardView | null }) {
             <span className="d-train__eta mono" style={{ background: lineColor(next.lineId) }}>
               {t.minutes(next.minutes)}
             </span>
+            {next.lateMin > 0 && <span className="d-late-chip mono">+{next.lateMin}</span>}
           </>
         )}
       </div>

@@ -13,7 +13,12 @@ import type {
   Journey,
   OpsSummary,
   PlaceResults,
+  PermitCheck,
   PoolView,
+  RiderReport,
+  StationBrief,
+  WalkUpOption,
+  WalkUpReply,
 } from '@onward/shared'
 import { apiUrl } from './config'
 
@@ -118,5 +123,11 @@ export const api = {
     post<{ driver: DriverView | null; pool: PoolView | null }>(`/drivers/${id}/${action}`, {}, driverHeaders(token)),
   board: (stationId: string) => call<BoardView>(`/board/${stationId}`),
   ops: (stationId: string) => call<OpsSummary>(`/ops/${stationId}`),
+  permit: (id: string, token: string, image: string) => post<{ check: PermitCheck; driver: DriverView | null }>(`/drivers/${id}/permit`, { image }, driverHeaders(token)),
+  report: (id: string, riderId: string, text: string, lang: string) => post<RiderReport>(`/bookings/${id}/report`, { riderId, text, lang }),
+  walkUpOptions: (stationId: string) => call<WalkUpOption[]>(`/board/${stationId}/walkup`),
+  walkUp: (stationId: string, body: { text?: string; poolId?: string; lang: string }) => post<WalkUpReply>(`/board/${stationId}/walkup`, body),
+  delay: (stationId: string, trainId: string, minutes: number) => post<{ trainId: string; minutes: number; pools: number }>(`/ops/${stationId}/delay`, { trainId, minutes }),
+  brief: (stationId: string) => post<StationBrief>(`/ops/${stationId}/brief`, {}),
   askOps: (stationId: string, question: string) => post<{ answer: string }>(`/ops/${stationId}/ask`, { question }),
 }

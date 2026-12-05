@@ -50,6 +50,9 @@ export function checkInDriver(deps: DispatchDeps, input: DriverCheckInInput, syn
     offerPoolId: null,
     offerExpiresAt: null,
     backAt: null,
+    // Simulated autos stand in for drivers who already did the photo check.
+    permitChecked: synthetic && Math.random() < 0.8,
+    permitValidUntil: null,
   }
   store.drivers.insert(row)
   return row

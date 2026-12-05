@@ -31,6 +31,8 @@ export interface DriverSessionApi {
   editDetails: () => void
   retryRestore: () => void
   clearError: () => void
+  /** Replace the driver after a side call (e.g. the permit check). */
+  setDriver: (driver: DriverView) => void
 }
 
 const HTTP_UNAUTHORIZED = 401
@@ -212,5 +214,9 @@ export function useDriverSession(): DriverSessionApi {
 
   const clearError = useCallback(() => setError(null), [])
 
-  return { session, busy, error, checkIn, act, rejoin, editDetails, retryRestore, clearError }
+  const setDriver = useCallback((driver: DriverView) => {
+    setSession((prev) => (prev.phase === 'live' && prev.driver.id === driver.id ? { ...prev, driver } : prev))
+  }, [])
+
+  return { session, busy, error, checkIn, act, rejoin, editDetails, retryRestore, clearError, setDriver }
 }

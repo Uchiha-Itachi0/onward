@@ -4,6 +4,7 @@ import { Logo } from '../../components/ui'
 import { DemandMap } from '../../components/map/DemandMap'
 import { setHashParam, useRoute } from '../../lib/route'
 import { AreasTable } from './AreasTable'
+import { ControlRoom } from './ControlRoom'
 import { GeminiCard } from './GeminiCard'
 import { HourlyChart, SeriesLegend } from './OpsCharts'
 import { seriesOf } from './series'
@@ -108,6 +109,8 @@ export function OpsDashboard() {
             <AreasTable areas={summary?.areas ?? null} series={series} />
           </article>
         </section>
+
+        <ControlRoom stationId={station.id} stationName={station.name} summary={summary} />
       </main>
     </div>
   )

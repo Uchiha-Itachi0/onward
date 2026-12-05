@@ -17,6 +17,8 @@ export interface PoolRow {
   womenOnly: boolean
   /** to_metro: pickup time at the rider's place; from_metro: null (riders meet at the bay). */
   meetAt: number | null
+  /** Minutes the train is running late. */
+  lateMin: number
 }
 
 export interface BookingRow {
@@ -46,6 +48,7 @@ export interface BookingRow {
   lastMileKm: number
   rating: number | null
   needsHelp: boolean
+  walkUp: boolean
 }
 
 export interface DriverRow {
@@ -61,6 +64,31 @@ export interface DriverRow {
   offerPoolId: string | null
   offerExpiresAt: number | null
   backAt: number | null
+  permitChecked: boolean
+  permitValidUntil: string | null
+}
+
+export interface ReportRow {
+  id: string
+  bookingId: string
+  stationId: string
+  plate: string | null
+  category: string
+  summary: string
+  amountAsked: number | null
+  severity: string
+  text: string
+  lang: string
+  source: string
+  synthetic: boolean
+  createdAt: number
+}
+
+export interface DelayRow {
+  trainId: string
+  stationId: string
+  minutes: number
+  setAt: number
 }
 
 type Raw = Record<string, unknown>
@@ -97,9 +125,10 @@ export function createStore(db: DatabaseSync) {
   const one = <T>(sql: string, bools: readonly string[], ...args: SQLInputValue[]): T | null =>
     fromRow<T>(db.prepare(sql).get(...args) as Raw | undefined, bools)
 
-  const BOOK_BOOLS = ['synthetic', 'womenOnly', 'needsHelp'] as const
+  const BOOK_BOOLS = ['synthetic', 'womenOnly', 'needsHelp', 'walkUp'] as const
   const POOL_BOOLS = ['womenOnly'] as const
-  const DRIVER_BOOLS = ['synthetic'] as const
+  const DRIVER_BOOLS = ['synthetic', 'permitChecked'] as const
+  const REPORT_BOOLS = ['synthetic'] as const
 
   return {
     transaction<T>(fn: () => T): T {
@@ -123,6 +152,8 @@ export function createStore(db: DatabaseSync) {
       active: (stationId: string) =>
         all<PoolRow>("SELECT * FROM pools WHERE station_id = ? AND status != 'departed' ORDER BY arrive_at, created_at", POOL_BOOLS, stationId),
       due: (beforeMs: number) => all<PoolRow>("SELECT * FROM pools WHERE status != 'departed' AND arrive_at <= ?", POOL_BOOLS, beforeMs),
+      forTrain: (stationId: string, trainId: string) =>
+        all<PoolRow>("SELECT * FROM pools WHERE station_id = ? AND arrival_train_id = ? AND status != 'departed'", POOL_BOOLS, stationId, trainId),
       activeStations: () => (db.prepare("SELECT DISTINCT station_id AS s FROM pools WHERE status != 'departed'").all() as { s: string }[]).map((r) => r.s),
     },
 
@@ -134,6 +165,7 @@ export function createStore(db: DatabaseSync) {
         db.prepare("UPDATE bookings SET status = ? WHERE pool_id = ? AND status != 'cancelled'").run(status, poolId),
       cancel: (id: string) => update('bookings', id, { status: 'cancelled' }),
       rate: (id: string, rating: 1 | -1) => update('bookings', id, { rating }),
+      update: (id: string, patch: Partial<BookingRow>) => update('bookings', id, patch),
       /** Bookings whose auto is served by this station: exits (from_metro) and pickups heading to it (to_metro). */
       since: (stationId: string, sinceMs: number) =>
         all<BookingRow>(
@@ -158,6 +190,23 @@ export function createStore(db: DatabaseSync) {
       offersExpiredBefore: (ms: number) =>
         all<DriverRow>("SELECT * FROM drivers WHERE status = 'offered' AND offer_expires_at <= ?", DRIVER_BOOLS, ms),
       returningBefore: (ms: number) => all<DriverRow>("SELECT * FROM drivers WHERE status = 'away' AND back_at IS NOT NULL AND back_at <= ?", DRIVER_BOOLS, ms),
+    },
+
+    reports: {
+      insert: (row: ReportRow) => insert('reports', row),
+      since: (stationId: string, sinceMs: number) =>
+        all<ReportRow>('SELECT * FROM reports WHERE station_id = ? AND created_at >= ? ORDER BY created_at DESC', REPORT_BOOLS, stationId, sinceMs),
+      forBooking: (bookingId: string) => all<ReportRow>('SELECT * FROM reports WHERE booking_id = ? ORDER BY created_at DESC', REPORT_BOOLS, bookingId),
+    },
+
+    delays: {
+      set: (row: DelayRow) =>
+        db
+          .prepare('INSERT INTO train_delays (train_id, station_id, minutes, set_at) VALUES (?, ?, ?, ?) ON CONFLICT(train_id, station_id) DO UPDATE SET minutes = excluded.minutes, set_at = excluded.set_at')
+          .run(row.trainId, row.stationId, row.minutes, row.setAt),
+      get: (stationId: string, trainId: string) => one<DelayRow>('SELECT * FROM train_delays WHERE station_id = ? AND train_id = ?', [], stationId, trainId),
+      since: (stationId: string, sinceMs: number) =>
+        all<DelayRow>('SELECT * FROM train_delays WHERE station_id = ? AND set_at >= ? AND minutes > 0 ORDER BY set_at DESC', [], stationId, sinceMs),
     },
   }
 }

@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useNow } from '../../lib/route'
 import type { RiderCopy } from './copy'
 import { istTime, stationLabel } from './format'
+import { ReportSheet } from './ReportSheet'
 
 const SECONDS_PER_MINUTE = 60
 const mmss = (s: number) => `${String(Math.floor(s / SECONDS_PER_MINUTE)).padStart(2, '0')}:${String(s % SECONDS_PER_MINUTE).padStart(2, '0')}`
@@ -36,6 +37,7 @@ export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onC
         <span className="pass__canopy-end">
           {booking.womenOnly && <span className="pass__badge">{t.womenOnlyBadge}</span>}
           {booking.needsHelp && <span className="pass__badge pass__badge--help">{t.needsHelpBadge}</span>}
+          {booking.driver?.permitChecked && <span className="pass__badge pass__badge--permit">✓ {t.permitChecked}</span>}
           <span className="pass__status">{t.status[booking.status]}</span>
         </span>
       </div>
@@ -46,6 +48,12 @@ export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onC
           <span className="pass__code-num mono">{booking.pickupCode}</span>
         </div>
       </div>
+      {booking.lateMin > 0 && booking.status !== 'riding' && booking.status !== 'done' && (
+        <div className="pass__late" role="status">
+          <Icon name="clock" size={16} />
+          {t.late(booking.lateMin)}
+        </div>
+      )}
       <div className="pass__tear" aria-hidden="true" />
       {toMetro ? (
         <>
@@ -101,6 +109,7 @@ export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onC
         ))}
       </ol>
       {(booking.status === 'riding' || booking.status === 'done') && <RateRow t={t} rating={booking.rating} onRate={onRate} />}
+      {booking.status !== 'cancelled' && booking.status !== 'pooling' && <ReportSheet t={t} lang={lang} booking={booking} />}
       {cancellable && (
         <button className="pass__cancel" onClick={onCancel}>
           {t.cancel}

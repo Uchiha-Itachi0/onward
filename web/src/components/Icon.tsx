@@ -19,6 +19,9 @@ type IconName =
   | 'share'
   | 'phone'
   | 'shield'
+  | 'camera'
+  | 'flag'
+  | 'doc'
 
 const PATHS: Record<IconName, string> = {
   share: 'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
@@ -41,6 +44,9 @@ const PATHS: Record<IconName, string> = {
   send: 'M4 12l16-8-6 16-2.5-6.5z',
   bus: 'M6 3h12a2 2 0 0 1 2 2v12H4V5a2 2 0 0 1 2-2zM4 11h16M7.5 14.5h.01M16.5 14.5h.01M6 17v3M18 17v3',
   back: 'M15 5l-7 7 7 7',
+  camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
 }
 
 interface IconProps {

@@ -79,10 +79,14 @@ export interface BookingView {
   poolSize: number
   fare: { meter: number; perRider: number; metro: number }
   bay: number | null
-  driver: { name: string; plate: string } | null
+  driver: { name: string; plate: string; permitChecked: boolean } | null
   direction: TripDirection
   womenOnly: boolean
   needsHelp: boolean
+  /** Minutes the train is running late; the auto waits that much longer. */
+  lateMin: number
+  /** Booked at the stand screen, not in the app. */
+  walkUp: boolean
   /** to_metro: when the auto picks you up. from_metro: same as arriveAt. */
   meetAt: string
   /** to_metro: when your train leaves the station. from_metro: when it reaches the exit. */
@@ -107,7 +111,7 @@ export interface PoolView {
   driverTotal: number
   status: 'forming' | 'offered' | 'assigned' | 'boarding' | 'departed'
   bay: number | null
-  driver: { id: string; name: string; plate: string } | null
+  driver: { id: string; name: string; plate: string; permitChecked: boolean } | null
   pickupCode: string
   dropLat: number
   dropLng: number
@@ -117,6 +121,8 @@ export interface PoolView {
   needsHelp: boolean
   /** Seats this auto takes: 4, or 3 when a rider needs help. */
   capacity: number
+  /** Minutes the train is running late; the auto waits. */
+  lateMin: number
   meetAt: string
 }
 
@@ -130,12 +136,14 @@ export interface DriverView {
   offer: { poolId: string; expiresAt: string } | null
   lang: 'en' | 'mr'
   queuedAt: string | null
+  /** Gemini read the driver's permit photo and it matched the plate. */
+  permitChecked: boolean
 }
 
 export interface BoardView {
   stationId: string
   now: string
-  nextTrains: { trainId: string; lineId: string; at: string; minutes: number; prebooked: number }[]
+  nextTrains: { trainId: string; lineId: string; at: string; minutes: number; prebooked: number; lateMin: number }[]
   pools: PoolView[]
   queue: DriverView[]
 }
@@ -185,9 +193,97 @@ export interface ChatReply {
 export interface OpsSummary {
   stationId: string
   generatedAt: string
-  kpis: { rides: number; riders: number; avgPool: number; autosDispatched: number; realRiders: number; rupeesSaved: number; returnTrips: number; womenOnlyRides: number; helpRiders: number; ratingsUp: number; ratingsDown: number }
+  kpis: { rides: number; riders: number; avgPool: number; autosDispatched: number; realRiders: number; rupeesSaved: number; returnTrips: number; womenOnlyRides: number; helpRiders: number; walkUps: number; reportsCount: number; ratingsUp: number; ratingsDown: number }
   hourly: { hour: number; byArea: Record<string, number> }[]
   areas: { label: string; riders: number; avgPool: number; share: number; lat: number; lng: number }[]
   hexes: { cell: string; riders: number }[]
   topArea: { label: string; riders: number; peakHour: number } | null
+  /** Rider reports in the last 24 h, newest first. */
+  reports: RiderReport[]
+  /** Trains marked late today at this station. */
+  delays: { trainId: string; lateMin: number; at: string }[]
+}
+
+/* ---------- Rider reports (spoken complaints) ---------- */
+
+export const ReportCategorySchema = z.enum(['overcharged', 'refused', 'rude', 'unsafe', 'late', 'other'])
+export type ReportCategory = z.infer<typeof ReportCategorySchema>
+
+export const ReportSchema = z.object({
+  riderId: z.string().uuid(),
+  text: z.string().trim().min(3).max(600),
+  lang: LangSchema,
+})
+
+export interface RiderReport {
+  id: string
+  at: string
+  category: ReportCategory
+  /** One line in English for the control room. */
+  summary: string
+  /** Rupees the driver asked for above the shown fare, if the rider said. */
+  amountAsked: number | null
+  plate: string | null
+  severity: 'low' | 'high'
+  source: 'gemini' | 'rules'
+}
+
+/* ---------- Permit photo check ---------- */
+
+export const PermitPhotoSchema = z.object({
+  /** JPEG or PNG as a data URL, resized on the phone. */
+  image: z.string().regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/).max(900_000),
+})
+
+export interface PermitCheck {
+  checked: boolean
+  documentType: 'auto_permit' | 'registration_certificate' | 'number_plate' | 'other'
+  plateRead: string | null
+  validUntil: string | null
+  /** Why it did or did not pass, in plain words. */
+  reason: string
+}
+
+/* ---------- Walk-up riders at the stand screen ---------- */
+
+/** Either what the rider said, or the auto they tapped on the screen. */
+export const WalkUpSchema = z
+  .object({
+    text: z.string().trim().min(2).max(300).optional(),
+    poolId: z.string().uuid().optional(),
+    lang: LangSchema,
+  })
+  .refine((v) => v.text || v.poolId, 'Say where you are going, or tap an auto.')
+
+export interface WalkUpOption {
+  poolId: string
+  label: string
+  bay: number
+  seatsFree: number
+  perRider: number
+}
+
+export interface WalkUpReply {
+  /** Spoken back to the rider, in their language. */
+  reply: string
+  seat: { bay: number; label: string; plate: string | null; perRider: number; pickupCode: string; bookingId: string } | null
+  options: WalkUpOption[]
+  source: 'gemini' | 'rules'
+}
+
+/* ---------- Train delays from the control room ---------- */
+
+export const TrainDelaySchema = z.object({
+  trainId: z.string().trim().min(1).max(64),
+  minutes: z.number().int().min(0).max(30),
+})
+
+/* ---------- Daily brief for Maha Metro ---------- */
+
+export interface StationBrief {
+  title: string
+  headline: string
+  points: string[]
+  actions: string[]
+  source: 'gemini' | 'rules'
 }

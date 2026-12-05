@@ -7,6 +7,7 @@ const pool = (over: Partial<PoolView>): PoolView => ({
   stationId: 'maan',
   arrivalTrainId: 'pink-down-0845',
   arriveAt: '2026-12-05T03:15:00.000Z',
+  lateMin: 0,
   cell: 'cell',
   label: 'Phase 3 North',
   riders: [{ name: 'Asha', synthetic: false, needsHelp: false }],

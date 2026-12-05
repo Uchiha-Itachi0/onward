@@ -136,3 +136,66 @@
   background: var(--navy);
   color: #fff;
 }
+
+/* Permit check (Gemini reads the photo) */
+.d-permit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+.d-permit small {
+  font-size: 12px;
+  color: var(--ink-3, #667);
+  text-align: center;
+  max-width: 280px;
+}
+.d-permit__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  border: 1.5px dashed currentColor;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+.d-permit.is-ok {
+  flex-direction: row;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: rgb(22 163 74 / 0.14);
+  color: #15803d;
+  font-weight: 700;
+  font-size: 14px;
+  align-self: center;
+}
+
+/* Late train: auto holds at the bay */
+.d-late {
+  display: block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #fff4d6;
+  color: #8a5a00;
+  font-size: 13px;
+  font-weight: 700;
+}
+.d-late--dark {
+  background: rgb(255 196 0 / 0.18);
+  color: #ffd66b;
+}
+.d-late-chip {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #ffcc33;
+  color: #3a2700;
+  font-size: 12px;
+  font-weight: 800;
+}

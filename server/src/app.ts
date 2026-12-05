@@ -36,6 +36,8 @@ export function createApp(config: Config): App {
   const app = express()
   app.disable('x-powered-by')
   app.set('trust proxy', 1)
+  // A resized permit photo is the only large body; everything else stays small.
+  app.use('/api/drivers/:id/permit', express.json({ limit: '1mb' }))
   app.use(express.json({ limit: '32kb' }))
   app.use(cors(config.ALLOWED_ORIGINS))
   app.use((_req, res, next) => {

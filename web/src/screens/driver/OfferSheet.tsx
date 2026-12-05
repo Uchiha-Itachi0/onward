@@ -68,6 +68,7 @@ export function OfferSheet({ t, lang, offer, pool, stationId, auth, offsetMs, bu
           {pool?.womenOnly && <span className="d-women">{t.womenRiders}</span>}
           {pool?.needsHelp && <span className="d-help">{t.helpRider}</span>}
         </span>
+        {pool && pool.lateMin > 0 && <span className="d-late">{t.late(pool.lateMin)}</span>}
         <span className="d-ring" style={{ '--p': remaining / OFFER_TTL_MS } as CSSProperties} role="timer" aria-label={`${Math.ceil(remaining / MS_PER_SECOND)} s`}>
           <span className="mono">{expired ? 0 : Math.ceil(remaining / MS_PER_SECOND)}</span>
         </span>

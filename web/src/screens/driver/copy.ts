@@ -61,6 +61,12 @@ export interface DriverCopy {
   announcement: (zone: string, riders: number, total: number) => string
   womenRiders: string
   helpRider: string
+  permitChecked: string
+  permitCta: string
+  permitSub: string
+  permitReading: string
+  permitFail: string
+  late: (min: number) => string
   talk: string
   talkConnecting: string
   talkEnd: string
@@ -140,6 +146,12 @@ export const DRIVER_COPY: Record<DriverLang, DriverCopy> = {
     announcement: (zone, riders, total) => `New shared ride. ${zone}. ${riders} ${riders === 1 ? 'rider' : 'riders'}. ${total} rupees in total. Say yes to accept.`,
     womenRiders: 'Women riders',
     helpRider: 'Rider needs help boarding · 2 extra min',
+    permitChecked: 'Permit checked',
+    permitCta: 'Photo your permit',
+    permitSub: 'Riders see a “Permit checked” badge on your auto',
+    permitReading: 'Reading your permit…',
+    permitFail: 'Could not check it',
+    late: (m) => `Train ${m} min late · wait at your bay, riders know`,
     talk: 'Talk — answer by voice',
     talkConnecting: 'Connecting…',
     talkEnd: 'Stop talking',
@@ -218,6 +230,12 @@ export const DRIVER_COPY: Record<DriverLang, DriverCopy> = {
     announcement: (zone, riders, total) => `नवीन शेअर भाडं. ${zone}. ${riders} प्रवासी. एकूण ${total} रुपये. स्वीकारायचं असेल तर हो म्हणा.`,
     womenRiders: 'महिला प्रवासी',
     helpRider: 'प्रवाशाला बसायला मदत हवी · 2 मिनिटं जास्त',
+    permitChecked: 'परमिट तपासलं',
+    permitCta: 'परमिटचा फोटो काढा',
+    permitSub: 'प्रवाशांना तुमच्या रिक्षावर “परमिट तपासलं” दिसेल',
+    permitReading: 'परमिट वाचत आहे…',
+    permitFail: 'तपासता आलं नाही',
+    late: (m) => `ट्रेन ${m} मिनिटं उशिरा · बे वर थांबा, प्रवाशांना कळवलं आहे`,
     talk: 'बोला — आवाजाने उत्तर द्या',
     talkConnecting: 'जोडत आहे…',
     talkEnd: 'बोलणं थांबवा',

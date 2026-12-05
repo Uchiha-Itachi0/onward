@@ -29,13 +29,17 @@ export function buildBoard(network: Network, store: Store, clock: Clock, station
   const nextTrains = calls
     .sort((a, b) => a.atStation - b.atStation)
     .slice(0, NEXT_TRAINS)
-    .map((c) => ({
-      trainId: c.trainId,
-      lineId: c.lineId,
-      at: fromMinutes(c.atStation),
-      minutes: Math.max(0, Math.round(c.atStation - minute)),
-      prebooked: store.bookings.countForTrain(stationId, c.trainId),
-    }))
+    .map((c) => {
+      const lateMin = store.delays.get(stationId, c.trainId)?.minutes ?? 0
+      return {
+        trainId: c.trainId,
+        lineId: c.lineId,
+        at: fromMinutes(c.atStation + lateMin),
+        minutes: Math.max(0, Math.round(c.atStation + lateMin - minute)),
+        prebooked: store.bookings.countForTrain(stationId, c.trainId),
+        lateMin,
+      }
+    })
 
   return {
     stationId,

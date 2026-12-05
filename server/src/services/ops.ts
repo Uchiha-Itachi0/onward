@@ -2,6 +2,7 @@ import { latLngToCell } from 'h3-js'
 import { splitPoolFare, type OpsSummary } from '@onward/shared'
 import type { Clock } from '../clock'
 import type { BookingRow, Store } from '../store'
+import { reportView } from './reports'
 
 /** Planning dashboard aggregates for one destination station over the last 24 hours. */
 export const OPS_WINDOW_MS = 24 * 3_600_000
@@ -16,6 +17,7 @@ const istHour = (ms: number) => Math.floor(((ms + IST_MS) % 86_400_000) / 3_600_
 export function buildOps(store: Store, clock: Clock, stationId: string): OpsSummary {
   const now = clock.now()
   const rows = store.bookings.since(stationId, now - OPS_WINDOW_MS)
+  const reports = store.reports.since(stationId, now - OPS_WINDOW_MS)
 
   const byArea = groupBy(rows, (b) => b.dropLabel)
   const areas = [...byArea.entries()]
@@ -65,6 +67,8 @@ export function buildOps(store: Store, clock: Clock, stationId: string): OpsSumm
       returnTrips: rows.filter((b) => b.direction === 'to_metro').length,
       womenOnlyRides: new Set(rows.filter((b) => b.womenOnly).map((b) => b.poolId)).size,
       helpRiders: rows.filter((b) => b.needsHelp).length,
+      walkUps: rows.filter((b) => b.walkUp).length,
+      reportsCount: reports.length,
       ratingsUp: rows.filter((b) => b.rating === 1).length,
       ratingsDown: rows.filter((b) => b.rating === -1).length,
     },
@@ -72,6 +76,8 @@ export function buildOps(store: Store, clock: Clock, stationId: string): OpsSumm
     areas,
     hexes: Object.entries(hexCounts).map(([cell, riders]) => ({ cell, riders })),
     topArea,
+    reports: reports.slice(0, 8).map(reportView),
+    delays: store.delays.since(stationId, now - OPS_WINDOW_MS).map((d) => ({ trainId: d.trainId, lateMin: d.minutes, at: new Date(d.setAt).toISOString() })),
   }
 }
 

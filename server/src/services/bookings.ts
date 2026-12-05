@@ -130,6 +130,7 @@ export function createBooking(deps: BookingDeps, request: CreateBookingRequest, 
       lastMileKm,
       rating: null,
       needsHelp: input.needsHelp,
+      walkUp: false,
     }
     store.bookings.insert(row)
     return row
@@ -184,6 +185,7 @@ function findOrCreatePool(store: Store, key: PoolKey): PoolRow {
     direction: key.direction,
     womenOnly: key.womenOnly,
     meetAt: key.meetAt,
+    lateMin: 0,
   }
   store.pools.insert(pool)
   return pool

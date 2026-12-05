@@ -8,6 +8,7 @@ import { BoardHeader } from './BoardHeader'
 import { QueuePanel } from './QueuePanel'
 import { Ticker } from './Ticker'
 import { TrainPanel } from './TrainPanel'
+import { WalkUpKiosk } from './WalkUpKiosk'
 import { DEFAULT_STATION_ID, stationById } from './stations'
 import { useServerNow, useSettled } from './useServerNow'
 import { useStationBoard } from './useStationBoard'
@@ -67,6 +68,7 @@ export function ExitBoard() {
             <BayGrid board={board} />
             <QueuePanel queue={board.queue} returns={returns} />
             <Ticker board={board} />
+            {!embed && <WalkUpKiosk stationId={stationId} />}
           </>
         ) : (
           <BoardStatus stationKnown={station !== null} error={error} />

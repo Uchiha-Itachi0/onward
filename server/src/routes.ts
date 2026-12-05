@@ -8,6 +8,11 @@ import {
   CreateBookingSchema,
   DriverCheckInSchema,
   LiveTokenSchema,
+  PermitPhotoSchema,
+  ReportSchema,
+  TrainDelaySchema,
+  WalkUpSchema,
+  type WalkUpReply,
   ResolvePlaceSchema,
   findStation,
   fromMinutes,
@@ -25,6 +30,10 @@ import { acceptOffer, authDriver, checkInDriver, declineOffer, leaveQueue, start
 import { bookingView, driverView, poolView } from './services/views'
 import { buildBoard } from './services/board'
 import { buildOps } from './services/ops'
+import { judgePermit } from './services/permit'
+import { fileReport, reportView } from './services/reports'
+import { joinPool, walkUpOptions } from './services/walkup'
+import { setTrainDelay } from './services/delays'
 
 export interface RouteDeps {
   network: Network
@@ -45,6 +54,9 @@ const limiter = (perMinute: number) =>
   rateLimit({ windowMs: minute, limit: perMinute, standardHeaders: 'draft-8', legacyHeaders: false, message: { success: false, data: null, error: 'Too many requests. Slow down a little.' } })
 
 const driverToken = (req: Request) => req.header('x-driver-token') ?? undefined
+const IST_MS = 330 * minute
+/** Today's date in Pune, YYYY-MM-DD. */
+const istDate = (ms: number) => new Date(ms + IST_MS).toISOString().slice(0, 10)
 
 export function createRoutes(deps: RouteDeps): Router {
   const { network, store, clock, gemini, notify } = deps
@@ -165,6 +177,58 @@ export function createRoutes(deps: RouteDeps): Router {
   driverAction('leave')
   driverAction('start')
 
+  /** Driver photographs their permit, RC or plate; Gemini reads it, plain rules judge it. */
+  r.post('/drivers/:id/permit', limiter(6), async (req, res) => {
+    const driver = authDriver(store, parse(idParam, req.params.id), driverToken(req))
+    const { image } = parse(PermitPhotoSchema, req.body)
+    const read = await gemini.readPermit(image)
+    const check = judgePermit(read, driver.plate, istDate(clock.now()))
+    if (check.checked) store.drivers.update(driver.id, { permitChecked: true, permitValidUntil: check.validUntil })
+    notify(driver.stationId)
+    const fresh = store.drivers.byId(driver.id)
+    ok(res, { check, driver: fresh ? driverView(store, fresh) : null })
+  })
+
+  /** Rider describes a problem in their own words; Gemini files it as a structured report. */
+  r.post('/bookings/:id/report', limiter(6), async (req, res) => {
+    const input = parse(ReportSchema, req.body)
+    const booking = store.bookings.byId(parse(idParam, req.params.id))
+    if (!booking || booking.riderId !== input.riderId) throw new HttpError(404, 'Booking not found')
+    const { result, source } = await gemini.classifyReport(input.text, input.lang, bookingView(store, booking).fare.perRider)
+    const row = fileReport(store, clock.now(), booking, input, result, source)
+    notify(row.stationId)
+    ok(res, reportView(row), 201)
+  })
+
+  r.get('/board/:stationId/walkup', (req, res) => {
+    const id = parse(stationParam, req.params.stationId)
+    stationOrThrow(network, id)
+    ok(res, walkUpOptions(store, id))
+  })
+
+  /** A rider without the app, at the stand screen: says (or taps) where they are going. */
+  r.post('/board/:stationId/walkup', limiter(20), async (req, res) => {
+    const id = parse(stationParam, req.params.stationId)
+    stationOrThrow(network, id)
+    const input = parse(WalkUpSchema, req.body)
+    const copy = gemini.walkUpCopy[input.lang]
+    const options = walkUpOptions(store, id)
+    if (!options.length) return ok(res, { reply: copy.empty, seat: null, options, source: 'rules' } satisfies WalkUpReply)
+    const chosen = input.poolId
+      ? { pick: options.find((o) => o.poolId === input.poolId) ?? null, reply: null, source: 'rules' as const }
+      : await gemini.walkUp(input.text ?? '', input.lang, options)
+    if (!chosen.pick) {
+      const areas = options.map((o) => o.label).join(', ')
+      return ok(res, { reply: chosen.reply ?? copy.none(areas), seat: null, options, source: chosen.source } satisfies WalkUpReply)
+    }
+    const booking = joinPool(store, clock.now(), chosen.pick.poolId, input.lang)
+    notify(id)
+    const view = bookingView(store, booking)
+    const seat = { bay: view.bay ?? chosen.pick.bay, label: view.dropLabel, plate: view.driver?.plate ?? null, perRider: view.fare.perRider, pickupCode: view.pickupCode, bookingId: view.id }
+    // The facts (bay, fare, code) always come from the booking, never from the model's sentence.
+    ok(res, { reply: copy.seat(seat.bay, seat.label, seat.perRider, seat.pickupCode), seat, options: walkUpOptions(store, id), source: chosen.source } satisfies WalkUpReply, 201)
+  })
+
   r.get('/board/:stationId', (req, res) => {
     const id = parse(stationParam, req.params.stationId)
     if (!findStation(network, id).length) throw new HttpError(404, 'Unknown station')
@@ -182,6 +246,22 @@ export function createRoutes(deps: RouteDeps): Router {
     const { question } = parse(z.object({ question: z.string().trim().min(3).max(300) }), req.body)
     const summary = buildOps(store, clock, id)
     ok(res, { answer: await gemini.askOps(question, summary, stationOrThrow(network, id).name) })
+  })
+
+  /** Control room marks a train late (0 = on time): autos waiting for it hold at their bays. */
+  r.post('/ops/:stationId/delay', limiter(20), (req, res) => {
+    const id = parse(stationParam, req.params.stationId)
+    stationOrThrow(network, id)
+    const { trainId, minutes } = parse(TrainDelaySchema, req.body)
+    const pools = setTrainDelay(store, clock.now(), id, trainId, minutes)
+    notify(id)
+    ok(res, { trainId, minutes, pools })
+  })
+
+  r.post('/ops/:stationId/brief', limiter(6), async (req, res) => {
+    const id = parse(stationParam, req.params.stationId)
+    const station = stationOrThrow(network, id)
+    ok(res, await gemini.brief(buildOps(store, clock, id), station.name))
   })
 
   r.post('/live/token', limiter(6), async (req, res) => {

@@ -51,6 +51,16 @@ export interface RiderCopy {
   needsHelp: string
   needsHelpHelp: string
   needsHelpBadge: string
+  permitChecked: string
+  late: (min: number) => string
+  report: string
+  reportTitle: string
+  reportHint: string
+  reportPh: string
+  reportSend: string
+  reportSending: string
+  reportDone: (category: string) => string
+  reportClose: string
   saveVsSolo: (rupees: number) => string
   fasterThanWalking: (minutes: number) => string
   savedThisMonth: (rupees: number) => string
@@ -117,6 +127,16 @@ export const COPY: Record<Lang, RiderCopy> = {
     needsHelp: 'I need help boarding',
     needsHelpHelp: 'Wheelchair, walking aid, older rider or heavy bags. You get the bay nearest the exit, room in the auto and 2 extra minutes.',
     needsHelpBadge: 'Help boarding',
+    permitChecked: 'Permit checked',
+    late: (m) => `Your train is ${m} min late. Your auto is holding at the bay.`,
+    report: 'Report a problem',
+    reportTitle: 'What went wrong?',
+    reportHint: 'Say it or type it, in any language. It goes to the station team and the RTO report.',
+    reportPh: 'e.g. Driver asked ₹80 instead of ₹35',
+    reportSend: 'Send report',
+    reportSending: 'Sending…',
+    reportDone: (c) => `Filed as “${c}”. Thank you, the station team will see it today.`,
+    reportClose: 'Close',
     saveVsSolo: (r) => `You save ₹${r} vs a solo auto`,
     fasterThanWalking: (m) => `${m} min faster than walking`,
     savedThisMonth: (r) => `Saved ₹${r} with Onward this month`,
@@ -184,6 +204,16 @@ export const COPY: Record<Lang, RiderCopy> = {
     needsHelp: 'मुझे बैठने में मदद चाहिए',
     needsHelpHelp: 'व्हीलचेयर, छड़ी, बुज़ुर्ग यात्री या भारी सामान. आपको निकास के सबसे पास वाला बे, ऑटो में जगह और 2 मिनट ज़्यादा मिलेंगे.',
     needsHelpBadge: 'मदद चाहिए',
+    permitChecked: 'परमिट जाँचा गया',
+    late: (m) => `आपकी ट्रेन ${m} मिनट लेट है। आपका ऑटो बे पर रुका है।`,
+    report: 'शिकायत करें',
+    reportTitle: 'क्या गड़बड़ हुई?',
+    reportHint: 'बोलिए या लिखिए, किसी भी भाषा में। यह स्टेशन टीम और RTO रिपोर्ट में जाएगा।',
+    reportPh: 'जैसे: ड्राइवर ने ₹35 की जगह ₹80 माँगे',
+    reportSend: 'भेजें',
+    reportSending: 'भेज रहे हैं…',
+    reportDone: (c) => `“${c}” के रूप में दर्ज। धन्यवाद, स्टेशन टीम आज देखेगी।`,
+    reportClose: 'बंद करें',
     saveVsSolo: (r) => `अकेले ऑटो से ₹${r} की बचत`,
     fasterThanWalking: (m) => `पैदल से ${m} मिनट जल्दी`,
     savedThisMonth: (r) => `इस महीने Onward से ₹${r} बचाए`,
@@ -251,6 +281,16 @@ export const COPY: Record<Lang, RiderCopy> = {
     needsHelp: 'मला बसायला मदत हवी आहे',
     needsHelpHelp: 'व्हीलचेअर, काठी, ज्येष्ठ प्रवासी किंवा जड सामान. तुम्हाला बाहेर पडण्याच्या सर्वात जवळचा बे, रिक्षात जागा आणि 2 मिनिटं जास्त मिळतील.',
     needsHelpBadge: 'मदत हवी',
+    permitChecked: 'परमिट तपासलं',
+    late: (m) => `तुमची ट्रेन ${m} मिनिटं उशिरा आहे. तुमची रिक्षा बे वर थांबली आहे.`,
+    report: 'तक्रार करा',
+    reportTitle: 'काय चुकलं?',
+    reportHint: 'बोला किंवा लिहा, कोणत्याही भाषेत. हे स्टेशन टीम आणि RTO अहवालात जाईल.',
+    reportPh: 'उदा. ड्रायव्हरने ₹35 ऐवजी ₹80 मागितले',
+    reportSend: 'पाठवा',
+    reportSending: 'पाठवत आहे…',
+    reportDone: (c) => `“${c}” म्हणून नोंदवलं. धन्यवाद, स्टेशन टीम आज पाहील.`,
+    reportClose: 'बंद करा',
     saveVsSolo: (r) => `एकट्या रिक्षापेक्षा ₹${r} वाचले`,
     fasterThanWalking: (m) => `चालण्यापेक्षा ${m} मिनिटं लवकर`,
     savedThisMonth: (r) => `या महिन्यात Onward मुळे ₹${r} वाचले`,

@@ -67,6 +67,31 @@ export function openDb(path: string): DatabaseSync {
       back_at INTEGER
     );
     CREATE UNIQUE INDEX IF NOT EXISTS drivers_plate ON drivers(plate);
+
+    CREATE TABLE IF NOT EXISTS reports (
+      id TEXT PRIMARY KEY,
+      booking_id TEXT NOT NULL REFERENCES bookings(id),
+      station_id TEXT NOT NULL,
+      plate TEXT,
+      category TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      amount_asked INTEGER,
+      severity TEXT NOT NULL,
+      text TEXT NOT NULL,
+      lang TEXT NOT NULL,
+      source TEXT NOT NULL,
+      synthetic INTEGER NOT NULL DEFAULT 0,
+      created_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS reports_station ON reports(station_id, created_at);
+
+    CREATE TABLE IF NOT EXISTS train_delays (
+      train_id TEXT NOT NULL,
+      station_id TEXT NOT NULL,
+      minutes INTEGER NOT NULL,
+      set_at INTEGER NOT NULL,
+      PRIMARY KEY (train_id, station_id)
+    );
     CREATE INDEX IF NOT EXISTS drivers_queue ON drivers(station_id, status, queued_at);
   `)
   migrate(db)
@@ -87,6 +112,13 @@ const COLUMNS: [table: string, column: string, definition: string][] = [
   ['bookings', 'rating', 'INTEGER'],
   /** Rider needs help boarding (self-declared). */
   ['bookings', 'needs_help', 'INTEGER NOT NULL DEFAULT 0'],
+  /** Booked at the stand screen by a rider without the app. */
+  ['bookings', 'walk_up', 'INTEGER NOT NULL DEFAULT 0'],
+  /** Minutes the pool's train is running late (the auto waits). */
+  ['pools', 'late_min', 'INTEGER NOT NULL DEFAULT 0'],
+  /** Gemini read the permit photo and it matched the plate. */
+  ['drivers', 'permit_checked', 'INTEGER NOT NULL DEFAULT 0'],
+  ['drivers', 'permit_valid_until', 'TEXT'],
 ]
 
 function migrate(db: DatabaseSync): void {

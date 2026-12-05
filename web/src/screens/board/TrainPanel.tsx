@@ -44,6 +44,7 @@ export function TrainPanel({ board, serverNow }: TrainPanelProps) {
               <i className="b-later__dot" style={{ background: lineColor(train.lineId) }} />
               <span className="mono">{train.at}</span>
               <span className="b-later__min mono">{train.minutes} min</span>
+              {train.lateMin > 0 && <span className="b-late mono">+{train.lateMin} late</span>}
               <span>{train.prebooked} pre-booked</span>
             </li>
           ))}
@@ -75,6 +76,12 @@ function NextTrainBlock({ board, train, serverNow }: { board: BoardView; train: 
       <div className="b-train__line">
         <LinePill lineId={train.lineId} />
         <span className="b-train__time mono">{train.at}</span>
+        {train.lateMin > 0 && (
+          <span className="b-late b-late--big">
+            {train.lateMin} min late · autos holding
+            <small lang="mr">{train.lateMin} मिनिटं उशिरा · रिक्षा थांबून आहेत</small>
+          </span>
+        )}
       </div>
       <div className={`b-train__count ${arrived ? 'is-here' : ''}`}>{arrived ? 'Arriving' : <span className="mono">{formatCountdown(seconds)}</span>}</div>
       <div className="b-track" aria-hidden="true">

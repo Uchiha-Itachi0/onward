@@ -109,7 +109,7 @@ function LiveDriver({ s, session, t, lang }: { s: DriverSessionApi; session: Liv
 
   return (
     <>
-      <QueueView t={t} driver={driver} board={board} dim={driver.status !== 'queued'} busy={s.busy} today={today} onLeave={() => void s.act('leave')} />
+      <QueueView t={t} driver={driver} board={board} dim={driver.status !== 'queued'} busy={s.busy} today={today} onLeave={() => void s.act('leave')} auth={session.identity} onDriver={s.setDriver} />
       {offer && (
         <OfferSheet
           key={`${offer.poolId}-${offer.expiresAt}`}

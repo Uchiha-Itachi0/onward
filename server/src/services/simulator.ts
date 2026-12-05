@@ -18,6 +18,8 @@ const RETURN_FROM_MINUTE = 16 * 60
 const WOMEN_ONLY_SHARE = 0.12
 /** About 1 in 25 riders asks for help boarding (wheelchair, walking aid, older rider). */
 const NEEDS_HELP_SHARE = 0.04
+/** Some riders in the history walked up at the stand screen instead of booking ahead. */
+const WALK_UP_SHARE = 0.06
 
 /** Real drop areas around Maan (Hinjewadi Phase 3) so the Pink Line terminus looks right. */
 const MAAN_AREAS: { label: string; at: LngLat; weight: number }[] = [
@@ -119,7 +121,7 @@ export function createSimulator(deps: SimDeps, stationIds: string[]) {
           const arriveAt = at + Math.random() * 3_600_000
           const poolId = randomUUID()
           const meter = autoMeterFare(roadKmEstimate(lngLatOf(station), area.at))
-          store.pools.insert({ id: poolId, stationId, arrivalTrainId: `history-${hour}`, arriveAt, cell: latLngToCell(area.at[1], area.at[0], 8), label: area.label, meterFare: meter, status: 'departed', bay: null, driverId: null, createdAt: arriveAt - 40 * 60_000, direction: 'from_metro', womenOnly: false, meetAt: null })
+          store.pools.insert({ id: poolId, stationId, arrivalTrainId: `history-${hour}`, arriveAt, cell: latLngToCell(area.at[1], area.at[0], 8), label: area.label, meterFare: meter, status: 'departed', bay: null, driverId: null, createdAt: arriveAt - 40 * 60_000, direction: 'from_metro', womenOnly: false, meetAt: null, lateMin: 0 })
           for (let i = 0; i < size; i++) {
             const [lng, lat] = jitter(area.at, 0.5)
             store.bookings.insert({
@@ -130,6 +132,7 @@ export function createSimulator(deps: SimDeps, stationIds: string[]) {
               direction: 'from_metro', womenOnly: false, meetAt: arriveAt, trainAt: arriveAt, lastMileKm: roadKmEstimate(lngLatOf(station), area.at),
               rating: syntheticRating(),
               needsHelp: Math.random() < NEEDS_HELP_SHARE,
+              walkUp: Math.random() < WALK_UP_SHARE,
             })
           }
         }

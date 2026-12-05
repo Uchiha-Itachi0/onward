@@ -18,6 +18,10 @@ The API runs on Render's free plan, which sleeps after ~15 minutes idle; open th
 | `web/` | React + Vite app: landing page, rider app, driver app, exit board, planning dashboard |
 | `research/` | Sources for the network data and the Gemini Live API notes |
 
+## Demo video
+
+[`docs/demo/onward-demo.mp4`](docs/demo/onward-demo.mp4) (3 min, under 10 MB). Rebuild it with `scripts/demo-video/record.mjs` (Playwright, against `npm run dev`) and `scripts/demo-video/compose.py` (ffmpeg).
+
 ## Run it locally
 
 ```bash
@@ -58,6 +62,11 @@ Everything works. Typed chat uses a rule-based assistant ("from Vanaz to Maan", 
 - **Safety.** Every pass has Share trip (a live link for family) and SOS 112; riders and drivers match on a pickup code.
 - **Feedback.** Riders give the ride a thumbs up or down; the dashboard shows the rating.
 - **Proof it's worth it.** Each pass shows rupees saved versus a solo auto and minutes saved versus walking, plus a monthly total.
+- **Permit check.** A driver photographs their auto permit, RC or number plate. Gemini reads it (vision, JSON schema); plain rules check the plate matches and the date is valid. Riders then see "Permit checked" on their pass.
+- **Talk to the board.** Riders without a smartphone tap "No app? Talk to the board" on the stand screen, speak or tap their area (English, मराठी, हिंदी), and are seated in an auto already at a bay with a free seat. The board says the bay, fare and pickup code out loud.
+- **Spoken complaints.** "He asked ₹80" in any language becomes a structured report (category, amount asked, plate, severity) on the station dashboard, ready for the RTO. Max three per ride.
+- **Late-train hold.** The control room marks a train +3/+5 min late; every auto waiting for it holds at its bay, the rider's pass, the driver's sheet and the exit board all say so.
+- **Daily brief.** One click on the dashboard: Gemini writes the day's brief for Maha Metro from the live numbers (riders, autos, reports, delays, next steps).
 - **Gemini everywhere a person talks.** Riders book by voice (Gemini Live), drivers hear offers and accept by voice (Gemini Live), the exit board makes Marathi and English announcements (Gemini TTS), places come from Google Maps (Gemini grounding), and planners get a PMPML feeder-bus proposal (Gemini, structured output).
 
 ## How it works
@@ -75,6 +84,8 @@ Everything works. Typed chat uses a rule-based assistant ("from Vanaz to Maan", 
 - **Places:** Gemini with Grounding with Google Maps finds the gate or office near the station (OpenStreetMap when there's no key). Google Maps sources are shown with the results.
 - **Driver voice:** a second Live session per offer reads the ride in Marathi or English and accepts or skips on the driver's spoken answer (tools `accept_ride`, `skip_ride`).
 - **Speech:** `POST /api/voice/speak` returns Gemini TTS audio (cached) for offers and platform announcements.
+- **Vision:** `POST /api/drivers/:id/permit` sends the photo (JPEG, ≤1024 px) to Gemini as inline data with a JSON schema; `judgePermit` decides.
+- **Structured outputs:** rider reports (`POST /api/bookings/:id/report`), walk-up matching (`POST /api/board/:station/walkup`) and the daily brief (`POST /api/ops/:station/brief`). Each has a rule-based fallback (keywords in en/hi/mr, word matching, a templated brief) and is marked `source: gemini | rules`.
 - **Dashboard:** "Ask" sends the station's 24-hour aggregates with the question; "Draft proposal" returns a structured PMPML feeder-bus proposal (JSON schema), printable.
 
 ## Configuration (`server/.env`)

@@ -16,7 +16,12 @@ import { HttpError } from '../http'
 import type { OpsSummary } from './ops'
 import type { Places } from './places'
 import { createSpeaker, driverLiveConfig, geminiProposal, mapsPlaces, ruleProposal, type FeederProposal, type OfferForVoice } from './geminiExtras'
-import type { PlaceResults, Station } from '@onward/shared'
+import type { PlaceResults, Station, StationBrief, WalkUpOption } from '@onward/shared'
+import { classifyReport as geminiClassify, pickWalkUp as geminiWalkUp, readPermitPhoto, writeBrief } from './geminiMore'
+import { classifyByRules, type ReportClassification } from './reports'
+import { matchByRules, WALKUP_COPY } from './walkup'
+import { ruleBrief } from './brief'
+import type { PermitRead } from './permit'
 
 /**
  * Gemini, server side:
@@ -283,7 +288,52 @@ export function createGemini(deps: GeminiDeps) {
     }
   }
 
-  return { enabled: Boolean(ai), liveModel: deps.liveModel, liveToken, chat, askOps, findPlaces, speak, driverToken, proposal }
+  /** Reading a photo needs Gemini: there is no honest offline version. */
+  async function readPermit(dataUrl: string): Promise<PermitRead> {
+    if (!ai) throw new HttpError(503, 'The permit check needs Gemini, which is not set up on this server.')
+    try {
+      return await readPermitPhoto(ai, deps.textModel, dataUrl)
+    } catch (err) {
+      console.error('[gemini] permit read failed', err)
+      throw new HttpError(502, 'Could not read the photo right now. Try again.')
+    }
+  }
+
+  async function classifyReport(text: string, lang: Lang, fare: number): Promise<{ result: ReportClassification; source: 'gemini' | 'rules' }> {
+    if (ai) {
+      try {
+        return { result: await geminiClassify(ai, deps.textModel, text, lang, fare), source: 'gemini' }
+      } catch (err) {
+        console.error('[gemini] report failed', err)
+      }
+    }
+    return { result: classifyByRules(text), source: 'rules' }
+  }
+
+  async function walkUp(text: string, lang: Lang, options: WalkUpOption[]): Promise<{ pick: WalkUpOption | null; reply: string | null; source: 'gemini' | 'rules' }> {
+    if (ai && options.length) {
+      try {
+        const r = await geminiWalkUp(ai, deps.textModel, text, lang, options)
+        return { pick: options[r.option - 1] ?? null, reply: r.reply || null, source: 'gemini' }
+      } catch (err) {
+        console.error('[gemini] walk-up failed', err)
+      }
+    }
+    return { pick: matchByRules(text, options), reply: null, source: 'rules' }
+  }
+
+  async function brief(summary: OpsSummary, stationName: string): Promise<StationBrief> {
+    if (ai) {
+      try {
+        return await writeBrief(ai, deps.textModel, summary, stationName)
+      } catch (err) {
+        console.error('[gemini] brief failed', err)
+      }
+    }
+    return ruleBrief(summary, stationName)
+  }
+
+  return { enabled: Boolean(ai), liveModel: deps.liveModel, liveToken, chat, askOps, findPlaces, speak, driverToken, proposal, readPermit, classifyReport, walkUp, brief, walkUpCopy: WALKUP_COPY }
 }
 
 export type Gemini = ReturnType<typeof createGemini>
