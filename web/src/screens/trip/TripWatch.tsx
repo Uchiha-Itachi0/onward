@@ -83,6 +83,12 @@ function TripCard({ b }: { b: BookingView }) {
           <dt>Sharing with</dt>
           <dd>{b.poolSize > 1 ? `${b.poolSize - 1} other ${b.poolSize === 2 ? 'rider' : 'riders'}` : 'No one yet'}</dd>
         </div>
+        {b.needsHelp && (
+          <div>
+            <dt>Boarding</dt>
+            <dd>Help boarding · front bay, 2 extra minutes</dd>
+          </div>
+        )}
         {b.womenOnly && (
           <div>
             <dt>Pool</dt>

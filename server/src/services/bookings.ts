@@ -1,7 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import { gridDistance, latLngToCell } from 'h3-js'
 import {
-  AUTO_CAPACITY,
   autoMeterFare,
   autoMinutes,
   findStation,
@@ -9,6 +8,7 @@ import {
   lngLatOf,
   metroFare,
   planJourney,
+  poolCapacity,
   roadKmEstimate,
   timeJourney,
   CreateBookingSchema,
@@ -100,6 +100,7 @@ export function createBooking(deps: BookingDeps, request: CreateBookingRequest, 
       now,
       direction: input.direction,
       womenOnly: input.womenOnly,
+      needsHelp: input.needsHelp,
     })
     const existing = store.bookings.inPool(pool.id).filter((b) => b.status !== 'cancelled')
     const row: BookingRow = {
@@ -128,6 +129,7 @@ export function createBooking(deps: BookingDeps, request: CreateBookingRequest, 
       trainAt,
       lastMileKm,
       rating: null,
+      needsHelp: input.needsHelp,
     }
     store.bookings.insert(row)
     return row
@@ -145,13 +147,18 @@ interface PoolKey {
   now: number
   direction: 'from_metro' | 'to_metro'
   womenOnly: boolean
+  needsHelp: boolean
 }
 
 function findOrCreatePool(store: Store, key: PoolKey): PoolRow {
   const candidates = store.pools
     .forming(key.stationId, key.trainId)
     .filter((p) => p.direction === key.direction && p.womenOnly === key.womenOnly)
-    .filter((p) => store.bookings.inPool(p.id).filter((b) => b.status !== 'cancelled').length < AUTO_CAPACITY)
+    .filter((p) => {
+      // A rider who needs help takes the room of one seat: such a pool holds 3, not 4.
+      const members = store.bookings.inPool(p.id).filter((b) => b.status !== 'cancelled')
+      return members.length < poolCapacity(key.needsHelp || members.some((b) => b.needsHelp))
+    })
     .filter((p) => safeGridDistance(p.cell, key.cell) <= NEIGHBOUR_RING)
     .sort((a, b) => safeGridDistance(a.cell, key.cell) - safeGridDistance(b.cell, key.cell))
 

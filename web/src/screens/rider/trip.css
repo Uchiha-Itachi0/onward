@@ -153,6 +153,14 @@
   line-height: 1.35;
 }
 
+/* Help boarding switch: aqua, the accessibility colour */
+.drop__women--help.is-on {
+  background: var(--aqua-soft);
+}
+.drop__women--help.is-on .drop__switch {
+  background: var(--aqua);
+}
+
 /* Seat pass additions */
 .pass__canopy-end {
   display: inline-flex;
@@ -198,4 +206,8 @@
   font-size: 13.5px;
   font-weight: 650;
   color: var(--aqua-bright);
+}
+
+.pass__badge--help {
+  color: var(--aqua);
 }

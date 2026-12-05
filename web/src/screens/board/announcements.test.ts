@@ -9,7 +9,7 @@ const pool = (over: Partial<PoolView>): PoolView => ({
   arriveAt: '2026-12-05T03:15:00.000Z',
   cell: 'cell',
   label: 'Phase 3 North',
-  riders: [{ name: 'Asha', synthetic: false }],
+  riders: [{ name: 'Asha', synthetic: false, needsHelp: false }],
   meterFare: 90,
   perRider: 30,
   driverTotal: 90,
@@ -21,6 +21,8 @@ const pool = (over: Partial<PoolView>): PoolView => ({
   dropLng: 73.7,
   direction: 'from_metro',
   womenOnly: false,
+  needsHelp: false,
+  capacity: 4,
   meetAt: '2026-12-05T03:15:00.000Z',
   ...over,
 })
@@ -47,6 +49,12 @@ describe('bayAnnouncement', () => {
     const a = bayAnnouncement(pool({ womenOnly: true }))
     expect(a.en).toContain('Women riders only')
     expect(a.mr).toContain('महिला')
+  })
+
+  test('says when a rider needs help boarding', () => {
+    const a = bayAnnouncement(pool({ needsHelp: true }))
+    expect(a.en).toContain('One rider needs help boarding')
+    expect(a.mr).toContain('मदत')
   })
 })
 

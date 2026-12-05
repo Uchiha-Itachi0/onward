@@ -1,4 +1,4 @@
-import { autoMinutes, splitPoolFare, type BookingView, type DriverView, type PoolView } from '@onward/shared'
+import { autoMinutes, poolCapacity, splitPoolFare, type BookingView, type DriverView, type PoolView } from '@onward/shared'
 import type { BookingRow, DriverRow, PoolRow, Store } from '../store'
 
 const iso = (ms: number) => new Date(ms).toISOString()
@@ -14,6 +14,7 @@ export function poolView(store: Store, pool: PoolRow): PoolView {
   const members = store.bookings.inPool(pool.id).filter((b) => b.status !== 'cancelled')
   const fare = splitPoolFare(pool.meterFare, Math.max(1, members.length))
   const driver = pool.driverId ? store.drivers.byId(pool.driverId) : null
+  const needsHelp = members.some((m) => m.needsHelp)
   return {
     id: pool.id,
     stationId: pool.stationId,
@@ -21,7 +22,7 @@ export function poolView(store: Store, pool: PoolRow): PoolView {
     arriveAt: iso(pool.arriveAt),
     cell: pool.cell,
     label: pool.label,
-    riders: members.map((m) => ({ name: m.riderName, synthetic: m.synthetic })),
+    riders: members.map((m) => ({ name: m.riderName, synthetic: m.synthetic, needsHelp: m.needsHelp })),
     meterFare: pool.meterFare,
     perRider: fare.perRider,
     driverTotal: fare.driverTotal,
@@ -30,6 +31,8 @@ export function poolView(store: Store, pool: PoolRow): PoolView {
     driver: driver && pool.status !== 'offered' ? { id: driver.id, name: driver.name, plate: driver.plate } : null,
     direction: pool.direction,
     womenOnly: pool.womenOnly,
+    needsHelp,
+    capacity: poolCapacity(needsHelp),
     meetAt: iso(pool.meetAt ?? pool.arriveAt),
     pickupCode: members[0]?.pickupCode ?? '--',
     dropLat: members.length ? members.reduce((s, m) => s + m.dropLat, 0) / members.length : 0,
@@ -60,6 +63,7 @@ export function bookingView(store: Store, booking: BookingRow): BookingView {
     driver: view.driver ? { name: view.driver.name, plate: view.driver.plate } : null,
     direction: booking.direction,
     womenOnly: booking.womenOnly,
+    needsHelp: booking.needsHelp,
     meetAt: iso(booking.meetAt ?? booking.arriveAt),
     trainAt: iso(booking.trainAt ?? booking.arriveAt),
     lastMileKm: booking.lastMileKm,

@@ -36,6 +36,7 @@ export function assistantPrompt(network: Network, lang: Lang, context: { from?: 
     `1. Find the metro trip: the station they board at and the station they get off at, and whether the auto is from the metro or to the metro. Call ${TOOL.planTrip} with both station names and direction.`,
     `2. Ask for the place: where they are going after the exit (from metro), or where to pick them up (to metro). Call ${TOOL.findDrop} with that place, in English.`,
     `3. Read out the best match in a few words. When they agree, call ${TOOL.bookRide} with that option number.`,
+    `If the rider mentions a wheelchair, walking aid, crutches, age, an injury or heavy bags, tell them the auto will wait at the bay nearest the exit with extra time, and pass needs_help true to ${TOOL.bookRide}.`,
     'Rules: one or two short sentences per reply. Never invent fares, bays or times; only repeat what tools return. If a station is not open yet, say so.',
     `Open stations: ${stations}.`,
     known,

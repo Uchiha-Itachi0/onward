@@ -1,7 +1,7 @@
-import { AUTO_CAPACITY, type BoardView, type PoolView } from '@onward/shared'
+import { type BoardView, type PoolView } from '@onward/shared'
 import { Icon } from '../../components/Icon'
 import { Plate, SeatDots } from '../../components/ui'
-import { WomenTag } from './BoardExtras'
+import { HelpTag, WomenTag } from './BoardExtras'
 import { formatIst } from './serverTime'
 
 const BAY_COUNT = 6
@@ -44,7 +44,7 @@ export function BayGrid({ board }: { board: BoardView }) {
 function BayCard({ n, pool }: { n: number; pool: PoolView }) {
   const state = bayStateOf(pool)
   const riders = pool.riders.length
-  const free = Math.max(0, AUTO_CAPACITY - riders)
+  const free = Math.max(0, pool.capacity - riders)
   const label = STATE_LABEL[state]
   return (
     <article className={`b-bay b-bay--${state}`}>
@@ -55,9 +55,10 @@ function BayCard({ n, pool }: { n: number; pool: PoolView }) {
           मेट्रो {formatIst(pool.arriveAt)} · {riders} प्रवासी
         </div>
         <div className="b-bay__row">
-          <SeatDots filled={Math.min(riders, AUTO_CAPACITY)} size={24} />
-          {free > 0 && !pool.womenOnly && <span className="b-bay__free">+{free} walk-up</span>}
+          <SeatDots filled={Math.min(riders, pool.capacity)} total={pool.capacity} size={24} />
+          {free > 0 && !pool.womenOnly && !pool.needsHelp && <span className="b-bay__free">+{free} walk-up</span>}
           {pool.womenOnly && <WomenTag />}
+          {pool.needsHelp && <HelpTag />}
         </div>
       </div>
       <div className="b-bay__foot">
@@ -102,9 +103,10 @@ function FillingNow({ pools }: { pools: PoolView[] }) {
               <span className="b-filling__top">
                 <span className="b-filling__area">{pool.label}</span>
                 {pool.womenOnly && <WomenTag compact />}
+                {pool.needsHelp && <HelpTag compact />}
               </span>
               <span className="b-filling__meta">
-                <SeatDots filled={Math.min(pool.riders.length, AUTO_CAPACITY)} size={14} />
+                <SeatDots filled={Math.min(pool.riders.length, pool.capacity)} total={pool.capacity} size={14} />
                 {pool.riders.length} {pool.riders.length === 1 ? 'rider' : 'riders'} · <span className="mono">{formatIst(pool.arriveAt)}</span>
               </span>
             </li>

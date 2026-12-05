@@ -99,6 +99,8 @@ export interface OfferForVoice {
   km: number
   direction: 'from_metro' | 'to_metro'
   station: string
+  /** A rider needs help boarding: the driver should wait and help. */
+  needsHelp?: boolean
 }
 
 export function driverLiveConfig(offer: OfferForVoice, lang: 'en' | 'mr'): LiveConnectConfig {
@@ -116,10 +118,13 @@ export function driverLiveConfig(offer: OfferForVoice, lang: 'en' | 'mr'): LiveC
           text: [
             'You are the Onward dispatch voice for Pune auto-rickshaw drivers. Be brief, warm and respectful (use "dada").',
             `New shared ride: ${job}, about ${offer.km} km, the driver earns ₹${offer.earnings} in total.`,
+            offer.needsHelp ? 'One rider needs help boarding (wheelchair, walking aid or an older rider). Mention it, and that they get two extra minutes at the bay.' : '',
             'As soon as the session starts, read this offer in one or two short sentences and ask if they will take it.',
             `If the driver agrees in any words (yes, ho, haan, gheto, chalega, okay), call ${DRIVER_TOOL.accept}. If they refuse, call ${DRIVER_TOOL.skip}. If unclear, ask once more.`,
             `RESPOND IN ${language}. YOU MUST RESPOND UNMISTAKABLY IN ${language}.`,
-          ].join('\n'),
+          ]
+            .filter(Boolean)
+            .join('\n'),
         },
       ],
     },

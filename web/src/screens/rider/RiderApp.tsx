@@ -149,6 +149,8 @@ export function RiderApp() {
               name={r.name}
               womenOnly={r.womenOnly}
               onWomenOnly={r.setWomenOnly}
+              needsHelp={r.needsHelp}
+              onNeedsHelp={r.setNeedsHelp}
               onRename={r.rename}
               onBook={(c) => void r.book(c).catch(() => undefined)}
             />

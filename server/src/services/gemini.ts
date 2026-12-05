@@ -60,7 +60,13 @@ const TOOLS: FunctionDeclaration[] = [
     behavior: Behavior.BLOCKING,
     parameters: {
       type: Type.OBJECT,
-      properties: { option: { type: Type.INTEGER, description: 'Option number from find_drop_point, starting at 1.' } },
+      properties: {
+        option: { type: Type.INTEGER, description: 'Option number from find_drop_point, starting at 1.' },
+        needs_help: {
+          type: Type.BOOLEAN,
+          description: 'True if the rider uses a wheelchair or walking aid, is elderly, is injured, or has heavy luggage and wants help boarding.',
+        },
+      },
       required: ['option'],
     },
   },
@@ -205,7 +211,7 @@ export function createGemini(deps: GeminiDeps) {
     }
     if (name === TOOL.bookRide) {
       const option = Number(args.option)
-      state.book = { option }
+      state.book = args.needs_help === true ? { option, needsHelp: true } : { option }
       return { status: 'The rider will confirm on screen. Tell them to tap Hold my seat.' }
     }
     return { error: `Unknown tool ${name}` }

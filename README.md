@@ -54,6 +54,7 @@ Everything works. Typed chat uses a rule-based assistant ("from Vanaz to Maan", 
 ## Features
 - **Both directions.** Morning: the auto waits at your exit station. Evening: it picks you up at the office in time to catch a chosen train home.
 - **Women-only pools.** Riders can choose to share only with other women riders (self-declared).
+- **Help boarding.** Riders who use a wheelchair or walking aid, older riders, or anyone with heavy bags can ask for help (a switch, or just say so to Gemini). Their auto takes 3 riders instead of 4, gets bay 1 nearest the exit, and waits 2 extra minutes. The driver's offer, the exit board and its announcements say so.
 - **Safety.** Every pass has Share trip (a live link for family) and SOS 112; riders and drivers match on a pickup code.
 - **Feedback.** Riders give the ride a thumbs up or down; the dashboard shows the rating.
 - **Proof it's worth it.** Each pass shows rupees saved versus a solo auto and minutes saved versus walking, plus a monthly total.

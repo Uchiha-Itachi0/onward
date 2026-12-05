@@ -19,10 +19,11 @@ export function poolsNewlyAtBay(seen: ReadonlySet<string>, pools: readonly PoolV
 export function bayAnnouncement(pool: PoolView): Announcement {
   const bay = pool.bay ?? 0
   const women = pool.womenOnly
+  const help = pool.needsHelp
   return {
     poolId: pool.id,
-    mr: `बे ${bay}, ${pool.label}, रिक्षा तयार आहे.${women ? ' फक्त महिला प्रवासी.' : ''}`,
-    en: `Bay ${bay}, ${pool.label}, autos are ready.${women ? ' Women riders only.' : ''}`,
+    mr: `बे ${bay}, ${pool.label}, रिक्षा तयार आहे.${women ? ' फक्त महिला प्रवासी.' : ''}${help ? ' एका प्रवाशाला बसायला मदत हवी आहे.' : ''}`,
+    en: `Bay ${bay}, ${pool.label}, autos are ready.${women ? ' Women riders only.' : ''}${help ? ' One rider needs help boarding.' : ''}`,
   }
 }
 

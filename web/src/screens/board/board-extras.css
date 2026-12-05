@@ -64,6 +64,30 @@
   border-width: 1.5px;
 }
 
+/* Help-boarding tag: aqua, the accessibility colour */
+.b-help {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 12px;
+  border-radius: var(--r-pill);
+  background: rgb(43 184 240 / 0.22);
+  border: 2px solid var(--aqua-bright);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-help small {
+  font-size: 15px;
+  color: rgb(255 255 255 / 0.8);
+}
+.b-help--compact {
+  padding: 1px 8px;
+  font-size: 13px;
+  border-width: 1.5px;
+}
+
 /* Return pickups, under the auto queue */
 .b-returns {
   display: flex;
@@ -139,4 +163,22 @@
   color: var(--text-on-dark-3);
   background: transparent;
   border: 0;
+}
+
+/* Inside a bay card the tags sit on the seat row: keep them to its height so the plate stays on the card. */
+.b-bay__row {
+  min-width: 0;
+  overflow: hidden;
+}
+.b-bay__row .b-women,
+.b-bay__row .b-help {
+  height: 26px;
+  padding: 0 10px;
+  align-items: center;
+  font-size: 16px;
+  border-width: 1.5px;
+}
+.b-bay__row .b-women small,
+.b-bay__row .b-help small {
+  display: none;
 }

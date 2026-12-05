@@ -64,6 +64,7 @@ export function buildOps(store: Store, clock: Clock, stationId: string): OpsSumm
       rupeesSaved: rupeesSaved(rows),
       returnTrips: rows.filter((b) => b.direction === 'to_metro').length,
       womenOnlyRides: new Set(rows.filter((b) => b.womenOnly).map((b) => b.poolId)).size,
+      helpRiders: rows.filter((b) => b.needsHelp).length,
       ratingsUp: rows.filter((b) => b.rating === 1).length,
       ratingsDown: rows.filter((b) => b.rating === -1).length,
     },

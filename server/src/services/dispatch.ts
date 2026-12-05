@@ -10,6 +10,8 @@ export const OFFER_LEAD_MS = 6 * 60_000
 export const OFFER_TTL_MS = 20_000
 /** Riders get this long at the bay after the train arrives. */
 export const BOARDING_MS = 3 * 60_000
+/** Extra time at the bay when a rider needs help boarding. */
+export const HELP_EXTRA_MS = 2 * 60_000
 /** Unclaimed pools are dropped this long after arrival. */
 export const ABANDON_MS = 12 * 60_000
 export const BAY_COUNT = 6
@@ -59,11 +61,16 @@ export function authDriver(store: Store, driverId: string, token: string | undef
   return driver
 }
 
-const freeBay = (store: Store, stationId: string): number | null => {
+/** Bay 1 is nearest the exit: kept for riders who need help boarding, used by others only when it is the last one free. */
+export const HELP_BAY = 1
+const freeBay = (store: Store, stationId: string, needsHelp: boolean): number | null => {
   const taken = new Set(store.pools.active(stationId).map((p) => p.bay).filter((b): b is number => b !== null))
-  for (let bay = 1; bay <= BAY_COUNT; bay++) if (!taken.has(bay)) return bay
-  return null
+  const others = Array.from({ length: BAY_COUNT - 1 }, (_, i) => i + 2)
+  const order = needsHelp ? [HELP_BAY, ...others] : [...others, HELP_BAY]
+  return order.find((bay) => !taken.has(bay)) ?? null
 }
+
+const poolNeedsHelp = (store: Store, poolId: string): boolean => store.bookings.inPool(poolId).some((b) => b.needsHelp && b.status !== 'cancelled')
 
 export function acceptOffer(deps: DispatchDeps, driver: DriverRow): PoolRow {
   const { store, clock } = deps
@@ -74,7 +81,7 @@ export function acceptOffer(deps: DispatchDeps, driver: DriverRow): PoolRow {
 
   return store.transaction(() => {
     // Return-trip autos leave the stand to fetch riders, so only exit pools take a bay.
-    const bay = pool.direction === 'from_metro' ? (freeBay(store, pool.stationId) ?? BAY_COUNT) : null
+    const bay = pool.direction === 'from_metro' ? (freeBay(store, pool.stationId, poolNeedsHelp(store, pool.id)) ?? BAY_COUNT) : null
     store.pools.update(pool.id, { status: 'assigned', bay, driverId: driver.id })
     store.drivers.update(driver.id, { status: 'assigned', offerExpiresAt: null })
     store.bookings.setStatusForPool(pool.id, 'assigned')
@@ -155,7 +162,7 @@ export function dispatchTick(deps: DispatchDeps): Touched {
       touched.add(pool.stationId)
       return
     }
-    if (pool.status === 'boarding' && pool.arriveAt + BOARDING_MS <= now) {
+    if (pool.status === 'boarding' && pool.arriveAt + BOARDING_MS + (poolNeedsHelp(store, pool.id) ? HELP_EXTRA_MS : 0) <= now) {
       depart(deps, pool, now)
       touched.add(pool.stationId)
     }

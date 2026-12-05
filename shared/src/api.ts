@@ -25,9 +25,11 @@ export const CreateBookingSchema = z.object({
   direction: DirectionSchema.default('from_metro'),
   /** Rider asks to share only with other women riders (self-declared). */
   womenOnly: z.boolean().default(false),
+  /** Rider needs help boarding: wheelchair, walking aid, older rider, heavy bags. Self-declared. */
+  needsHelp: z.boolean().default(false),
 })
 export type CreateBookingInput = z.infer<typeof CreateBookingSchema>
-/** What clients send: direction and womenOnly may be left out. */
+/** What clients send: direction, womenOnly and needsHelp may be left out. */
 export type CreateBookingRequest = z.input<typeof CreateBookingSchema>
 
 export const DriverCheckInSchema = z.object({
@@ -80,6 +82,7 @@ export interface BookingView {
   driver: { name: string; plate: string } | null
   direction: TripDirection
   womenOnly: boolean
+  needsHelp: boolean
   /** to_metro: when the auto picks you up. from_metro: same as arriveAt. */
   meetAt: string
   /** to_metro: when your train leaves the station. from_metro: when it reaches the exit. */
@@ -98,7 +101,7 @@ export interface PoolView {
   arriveAt: string
   cell: string
   label: string
-  riders: { name: string; synthetic: boolean }[]
+  riders: { name: string; synthetic: boolean; needsHelp: boolean }[]
   meterFare: number
   perRider: number
   driverTotal: number
@@ -110,6 +113,10 @@ export interface PoolView {
   dropLng: number
   direction: TripDirection
   womenOnly: boolean
+  /** A rider in this pool needs help boarding: front bay, room for 3, longer at the bay. */
+  needsHelp: boolean
+  /** Seats this auto takes: 4, or 3 when a rider needs help. */
+  capacity: number
   meetAt: string
 }
 
@@ -172,13 +179,13 @@ export interface ChatReply {
   /** Where candidates came from, with the Google Maps sources that must be shown. */
   placesSource?: PlaceResults['source']
   attributions?: PlaceResults['attributions']
-  book?: { option: number }
+  book?: { option: number; needsHelp?: boolean }
 }
 
 export interface OpsSummary {
   stationId: string
   generatedAt: string
-  kpis: { rides: number; riders: number; avgPool: number; autosDispatched: number; realRiders: number; rupeesSaved: number; returnTrips: number; womenOnlyRides: number; ratingsUp: number; ratingsDown: number }
+  kpis: { rides: number; riders: number; avgPool: number; autosDispatched: number; realRiders: number; rupeesSaved: number; returnTrips: number; womenOnlyRides: number; helpRiders: number; ratingsUp: number; ratingsDown: number }
   hourly: { hour: number; byArea: Record<string, number> }[]
   areas: { label: string; riders: number; avgPool: number; share: number; lat: number; lng: number }[]
   hexes: { cell: string; riders: number }[]

@@ -85,6 +85,8 @@ const COLUMNS: [table: string, column: string, definition: string][] = [
   ['bookings', 'last_mile_km', 'REAL NOT NULL DEFAULT 0'],
   /** Rider's thumbs after the ride: 1 up, -1 down, null not rated. */
   ['bookings', 'rating', 'INTEGER'],
+  /** Rider needs help boarding (self-declared). */
+  ['bookings', 'needs_help', 'INTEGER NOT NULL DEFAULT 0'],
 ]
 
 function migrate(db: DatabaseSync): void {

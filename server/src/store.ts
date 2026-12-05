@@ -45,6 +45,7 @@ export interface BookingRow {
   trainAt: number | null
   lastMileKm: number
   rating: number | null
+  needsHelp: boolean
 }
 
 export interface DriverRow {
@@ -96,7 +97,7 @@ export function createStore(db: DatabaseSync) {
   const one = <T>(sql: string, bools: readonly string[], ...args: SQLInputValue[]): T | null =>
     fromRow<T>(db.prepare(sql).get(...args) as Raw | undefined, bools)
 
-  const BOOK_BOOLS = ['synthetic', 'womenOnly'] as const
+  const BOOK_BOOLS = ['synthetic', 'womenOnly', 'needsHelp'] as const
   const POOL_BOOLS = ['womenOnly'] as const
   const DRIVER_BOOLS = ['synthetic'] as const
 

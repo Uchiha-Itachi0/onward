@@ -5,6 +5,9 @@
  */
 
 export const AUTO_CAPACITY = 4
+/** An auto carrying a rider who needs help boarding (wheelchair, walking aid, older rider) takes one fewer, for room. */
+export const HELP_CAPACITY = 3
+export const poolCapacity = (needsHelp: boolean): number => (needsHelp ? HELP_CAPACITY : AUTO_CAPACITY)
 /** Driver earns this much more than a solo trip for carrying a full pool. */
 export const DRIVER_POOL_BONUS = 1.25
 const FARE_ROUNDING = 5

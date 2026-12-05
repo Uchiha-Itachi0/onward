@@ -17,6 +17,7 @@ export function offerAnnouncement(t: DriverCopy, lang: DriverLang, pool: PoolVie
   const zone = pool?.label ?? ''
   const riders = pool?.riders.length ?? 0
   const total = pool?.driverTotal ?? 0
-  if (pool && isReturnTrip(pool)) return t.returnAnnouncement(zone, formatIst(pool.meetAt), stationNameFor(stationId, lang), riders, total)
-  return t.announcement(zone, riders, total)
+  const help = pool?.needsHelp ? ` ${t.helpRider}.` : ''
+  if (pool && isReturnTrip(pool)) return t.returnAnnouncement(zone, formatIst(pool.meetAt), stationNameFor(stationId, lang), riders, total) + help
+  return t.announcement(zone, riders, total) + help
 }

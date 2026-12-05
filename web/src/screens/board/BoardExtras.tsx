@@ -16,6 +16,16 @@ export function WomenTag({ compact = false }: { compact?: boolean }) {
   )
 }
 
+/** A rider in this pool needs help boarding: front bay, room in the auto, longer at the bay. */
+export function HelpTag({ compact = false }: { compact?: boolean }) {
+  return (
+    <span className={`b-help ${compact ? 'b-help--compact' : ''}`}>
+      Help boarding
+      {!compact && <small lang="mr">मदत हवी</small>}
+    </span>
+  )
+}
+
 function MutedIcon() {
   return (
     <svg viewBox="0 0 24 24" width={26} height={26} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

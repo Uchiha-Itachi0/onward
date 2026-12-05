@@ -66,6 +66,7 @@ export function OfferSheet({ t, lang, offer, pool, stationId, auth, offsetMs, bu
         <span className="d-offer__title">
           {isReturn ? t.returnTrip : t.newRide}
           {pool?.womenOnly && <span className="d-women">{t.womenRiders}</span>}
+          {pool?.needsHelp && <span className="d-help">{t.helpRider}</span>}
         </span>
         <span className="d-ring" style={{ '--p': remaining / OFFER_TTL_MS } as CSSProperties} role="timer" aria-label={`${Math.ceil(remaining / MS_PER_SECOND)} s`}>
           <span className="mono">{expired ? 0 : Math.ceil(remaining / MS_PER_SECOND)}</span>
@@ -104,7 +105,7 @@ export function OfferSheet({ t, lang, offer, pool, stationId, auth, offsetMs, bu
       </div>
       <div className="d-offer__stats">
         <div>
-          <SeatDots filled={Math.min(riders, AUTO_CAPACITY)} size={18} />
+          <SeatDots filled={Math.min(riders, pool?.capacity ?? AUTO_CAPACITY)} total={pool?.capacity ?? AUTO_CAPACITY} size={18} />
           <span>{t.riders(riders)}</span>
         </div>
         <div>

@@ -27,7 +27,7 @@ export function OpsKpis({ kpis }: OpsKpisProps) {
           value={kpis ? formatCount(kpis.rides) : PLACEHOLDER}
           delta={kpis ? `${formatCount(kpis.autosDispatched)} autos dispatched` : 'Loading…'}
         />
-        <Kpi label="Riders carried" value={kpis ? formatCount(kpis.riders) : PLACEHOLDER} delta="Pre-booked, to and from the metro" />
+        <Kpi label="Riders carried" value={kpis ? formatCount(kpis.riders) : PLACEHOLDER} delta={kpis && kpis.helpRiders > 0 ? `${formatCount(kpis.helpRiders)} needed help boarding` : 'Pre-booked, to and from the metro'} />
         <Kpi
           label="Riders per auto"
           value={kpis && kpis.rides > 0 ? kpis.avgPool.toFixed(1) : PLACEHOLDER}

@@ -48,6 +48,9 @@ export interface RiderCopy {
   womenOnly: string
   womenOnlyHelp: string
   womenOnlyBadge: string
+  needsHelp: string
+  needsHelpHelp: string
+  needsHelpBadge: string
   saveVsSolo: (rupees: number) => string
   fasterThanWalking: (minutes: number) => string
   savedThisMonth: (rupees: number) => string
@@ -111,6 +114,9 @@ export const COPY: Record<Lang, RiderCopy> = {
     womenOnly: 'Share only with women riders',
     womenOnlyHelp: 'Self-declared. Your auto may take a little longer to fill.',
     womenOnlyBadge: 'Women only',
+    needsHelp: 'I need help boarding',
+    needsHelpHelp: 'Wheelchair, walking aid, older rider or heavy bags. You get the bay nearest the exit, room in the auto and 2 extra minutes.',
+    needsHelpBadge: 'Help boarding',
     saveVsSolo: (r) => `You save ₹${r} vs a solo auto`,
     fasterThanWalking: (m) => `${m} min faster than walking`,
     savedThisMonth: (r) => `Saved ₹${r} with Onward this month`,
@@ -175,6 +181,9 @@ export const COPY: Record<Lang, RiderCopy> = {
     womenOnly: 'सिर्फ़ महिला यात्रियों के साथ शेयर करें',
     womenOnlyHelp: 'यह आपकी अपनी घोषणा है. ऑटो भरने में थोड़ा ज़्यादा समय लग सकता है.',
     womenOnlyBadge: 'सिर्फ़ महिलाएँ',
+    needsHelp: 'मुझे बैठने में मदद चाहिए',
+    needsHelpHelp: 'व्हीलचेयर, छड़ी, बुज़ुर्ग यात्री या भारी सामान. आपको निकास के सबसे पास वाला बे, ऑटो में जगह और 2 मिनट ज़्यादा मिलेंगे.',
+    needsHelpBadge: 'मदद चाहिए',
     saveVsSolo: (r) => `अकेले ऑटो से ₹${r} की बचत`,
     fasterThanWalking: (m) => `पैदल से ${m} मिनट जल्दी`,
     savedThisMonth: (r) => `इस महीने Onward से ₹${r} बचाए`,
@@ -239,6 +248,9 @@ export const COPY: Record<Lang, RiderCopy> = {
     womenOnly: 'फक्त महिला प्रवाशांसोबत शेअर करा',
     womenOnlyHelp: 'हे तुम्ही स्वतः सांगितलेलं आहे. रिक्षा भरायला थोडा जास्त वेळ लागू शकतो.',
     womenOnlyBadge: 'फक्त महिला',
+    needsHelp: 'मला बसायला मदत हवी आहे',
+    needsHelpHelp: 'व्हीलचेअर, काठी, ज्येष्ठ प्रवासी किंवा जड सामान. तुम्हाला बाहेर पडण्याच्या सर्वात जवळचा बे, रिक्षात जागा आणि 2 मिनिटं जास्त मिळतील.',
+    needsHelpBadge: 'मदत हवी',
     saveVsSolo: (r) => `एकट्या रिक्षापेक्षा ₹${r} वाचले`,
     fasterThanWalking: (m) => `चालण्यापेक्षा ${m} मिनिटं लवकर`,
     savedThisMonth: (r) => `या महिन्यात Onward मुळे ₹${r} वाचले`,

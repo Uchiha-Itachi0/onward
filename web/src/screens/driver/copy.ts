@@ -60,6 +60,7 @@ export interface DriverCopy {
   dismiss: string
   announcement: (zone: string, riders: number, total: number) => string
   womenRiders: string
+  helpRider: string
   talk: string
   talkConnecting: string
   talkEnd: string
@@ -138,6 +139,7 @@ export const DRIVER_COPY: Record<DriverLang, DriverCopy> = {
     dismiss: 'Dismiss',
     announcement: (zone, riders, total) => `New shared ride. ${zone}. ${riders} ${riders === 1 ? 'rider' : 'riders'}. ${total} rupees in total. Say yes to accept.`,
     womenRiders: 'Women riders',
+    helpRider: 'Rider needs help boarding · 2 extra min',
     talk: 'Talk — answer by voice',
     talkConnecting: 'Connecting…',
     talkEnd: 'Stop talking',
@@ -215,6 +217,7 @@ export const DRIVER_COPY: Record<DriverLang, DriverCopy> = {
     dismiss: 'ठीक आहे',
     announcement: (zone, riders, total) => `नवीन शेअर भाडं. ${zone}. ${riders} प्रवासी. एकूण ${total} रुपये. स्वीकारायचं असेल तर हो म्हणा.`,
     womenRiders: 'महिला प्रवासी',
+    helpRider: 'प्रवाशाला बसायला मदत हवी · 2 मिनिटं जास्त',
     talk: 'बोला — आवाजाने उत्तर द्या',
     talkConnecting: 'जोडत आहे…',
     talkEnd: 'बोलणं थांबवा',

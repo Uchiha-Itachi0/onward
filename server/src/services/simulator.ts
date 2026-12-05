@@ -16,6 +16,8 @@ const MIN_QUEUE = 4
 const AUTO_ACCEPT_MS = 4000
 const RETURN_FROM_MINUTE = 16 * 60
 const WOMEN_ONLY_SHARE = 0.12
+/** About 1 in 25 riders asks for help boarding (wheelchair, walking aid, older rider). */
+const NEEDS_HELP_SHARE = 0.04
 
 /** Real drop areas around Maan (Hinjewadi Phase 3) so the Pink Line terminus looks right. */
 const MAAN_AREAS: { label: string; at: LngLat; weight: number }[] = [
@@ -71,8 +73,8 @@ export function createSimulator(deps: SimDeps, stationIds: string[]) {
       return createBooking(
         deps,
         returnTrip
-          ? { riderId: randomUUID(), riderName: pick(NAMES), fromStationId: stationId, toStationId: from.id, drop: { lat, lng, label: area.label }, lang: pick(['en', 'mr', 'hi'] as const), direction: 'to_metro', womenOnly: Math.random() < WOMEN_ONLY_SHARE }
-          : { riderId: randomUUID(), riderName: pick(NAMES), fromStationId: from.id, toStationId: stationId, drop: { lat, lng, label: area.label }, lang: pick(['en', 'mr', 'hi'] as const), womenOnly: Math.random() < WOMEN_ONLY_SHARE },
+          ? { riderId: randomUUID(), riderName: pick(NAMES), fromStationId: stationId, toStationId: from.id, drop: { lat, lng, label: area.label }, lang: pick(['en', 'mr', 'hi'] as const), direction: 'to_metro', womenOnly: Math.random() < WOMEN_ONLY_SHARE, needsHelp: Math.random() < NEEDS_HELP_SHARE }
+          : { riderId: randomUUID(), riderName: pick(NAMES), fromStationId: from.id, toStationId: stationId, drop: { lat, lng, label: area.label }, lang: pick(['en', 'mr', 'hi'] as const), womenOnly: Math.random() < WOMEN_ONLY_SHARE, needsHelp: Math.random() < NEEDS_HELP_SHARE },
         { synthetic: true, atMinute },
       )
     } catch {
@@ -127,6 +129,7 @@ export function createSimulator(deps: SimDeps, stationIds: string[]) {
               metroFare: 0, meterFare: meter, pickupCode: '00', arrivalTrainId: `history-${hour}`, arriveAt, poolId, status: 'done', createdAt: arriveAt - 40 * 60_000,
               direction: 'from_metro', womenOnly: false, meetAt: arriveAt, trainAt: arriveAt, lastMileKm: roadKmEstimate(lngLatOf(station), area.at),
               rating: syntheticRating(),
+              needsHelp: Math.random() < NEEDS_HELP_SHARE,
             })
           }
         }

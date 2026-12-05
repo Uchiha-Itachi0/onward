@@ -30,6 +30,7 @@ export function AssignedSheet({ t, lang, pool, busy, onStart }: AssignedSheetPro
       <h2>{title}</h2>
       <p>{isReturn ? t.dropAt(stationName) : `${stationName} · ${pool.label}`}</p>
       {pool.womenOnly && <span className="d-women d-women--dark">{t.womenRiders}</span>}
+      {pool.needsHelp && <span className="d-help d-help--dark">{t.helpRider}</span>}
       <div className="d-done__code">
         <span>{t.pickupCode}</span>
         <strong className="mono">{pool.pickupCode}</strong>

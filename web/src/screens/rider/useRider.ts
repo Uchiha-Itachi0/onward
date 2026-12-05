@@ -48,6 +48,7 @@ export function useRider() {
   const [placeSource, setPlaceSource] = useState<PlaceSource | null>(null)
   const [direction, setDirectionState] = useState<TripDirection>(DEFAULT_DIRECTION)
   const [womenOnly, setWomenOnly] = useState(false)
+  const [needsHelp, setNeedsHelp] = useState(false)
   const [booking, setBooking] = useState<BookingView | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -65,6 +66,8 @@ export function useRider() {
   directionRef.current = direction
   const womenOnlyRef = useRef(womenOnly)
   womenOnlyRef.current = womenOnly
+  const needsHelpRef = useRef(needsHelp)
+  needsHelpRef.current = needsHelp
   const savings = useMonthlySavings(booking)
   const recordSaving = savings.record
 
@@ -164,6 +167,7 @@ export function useRider() {
           lang: langRef.current,
           direction: directionRef.current,
           womenOnly: womenOnlyRef.current,
+          needsHelp: needsHelpRef.current,
         })
         localStorage.setItem(BOOKING_KEY, b.id)
         setBooking(b)
@@ -204,6 +208,12 @@ export function useRider() {
     [booking],
   )
 
+  /** Gemini heard the rider needs help boarding: turn the switch on before the booking goes out. */
+  const askForHelp = useCallback(() => {
+    needsHelpRef.current = true
+    setNeedsHelp(true)
+  }, [])
+
   const applyReply = useCallback(
     (reply: ChatReply) => {
       if (reply.trip) {
@@ -216,9 +226,10 @@ export function useRider() {
       push({ role: 'model', text: reply.reply })
       if (reply.notice) push({ role: 'note', text: reply.notice })
       const pick = reply.book ? (reply.candidates ?? candRef.current)[reply.book.option - 1] : undefined
+      if (reply.book?.needsHelp) askForHelp()
       if (pick) void book(pick).catch(() => undefined)
     },
-    [chooseTrip, setDirection, showCandidates, push, book],
+    [chooseTrip, setDirection, showCandidates, push, book, askForHelp],
   )
 
   /** Typed (or dictated) message through the server chat. */
@@ -263,13 +274,14 @@ export function useRider() {
       if (call.name === TOOL.bookRide) {
         const pick = candRef.current[Number(args.option) - 1]
         if (!pick) return { error: 'No such option.' }
+        if (args.needs_help === true) askForHelp()
         const b = await book(pick)
-        const base = { booked: true, ridersSoFar: b.poolSize, fareRupees: b.fare.perRider, pickupCode: b.pickupCode, savesRupees: b.savings.rupees, womenOnly: b.womenOnly }
+        const base = { booked: true, ridersSoFar: b.poolSize, fareRupees: b.fare.perRider, pickupCode: b.pickupCode, savesRupees: b.savings.rupees, womenOnly: b.womenOnly, helpBoarding: b.needsHelp }
         return b.direction === 'to_metro' ? { ...base, autoPicksUpAt: istTime(b.meetAt), trainLeavesAt: istTime(b.trainAt) } : { ...base, metroArrives: istTime(b.trainAt) }
       }
       return { error: `Unknown tool ${call.name}` }
     },
-    [chooseTrip, setDirection, findDrop, book],
+    [chooseTrip, setDirection, findDrop, book, askForHelp],
   )
 
   const rename = useCallback((n: string) => setName(saveRiderName(n).name), [])
@@ -293,6 +305,8 @@ export function useRider() {
     autoStationId: autoStationId(trip, direction),
     womenOnly,
     setWomenOnly,
+    needsHelp,
+    setNeedsHelp,
     savedThisMonth: savings.total,
     booking,
     book,

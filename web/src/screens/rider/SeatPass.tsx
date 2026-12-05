@@ -35,6 +35,7 @@ export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onC
         <span>{booking.status === 'pooling' ? t.held : t.status[booking.status]}</span>
         <span className="pass__canopy-end">
           {booking.womenOnly && <span className="pass__badge">{t.womenOnlyBadge}</span>}
+          {booking.needsHelp && <span className="pass__badge pass__badge--help">{t.needsHelpBadge}</span>}
           <span className="pass__status">{t.status[booking.status]}</span>
         </span>
       </div>

@@ -99,7 +99,7 @@ export function createRoutes(deps: RouteDeps): Router {
     const view = poolView(store, pool)
     const station = stationOrThrow(network, pool.stationId)
     const km = Math.round(roadKmEstimate([station.lng, station.lat], [view.dropLng, view.dropLat]) * 10) / 10
-    ok(res, await gemini.driverToken({ area: view.label, riders: view.riders.length, earnings: view.driverTotal, km, direction: pool.direction, station: station.name }, driver.lang === 'mr' ? 'mr' : 'en'))
+    ok(res, await gemini.driverToken({ area: view.label, riders: view.riders.length, earnings: view.driverTotal, km, direction: pool.direction, station: station.name, needsHelp: view.needsHelp }, driver.lang === 'mr' ? 'mr' : 'en'))
   })
 
   r.post('/ops/:stationId/proposal', limiter(6), async (req, res) => {

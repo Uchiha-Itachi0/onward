@@ -6,9 +6,9 @@ import { openDb } from '../db'
 import { createStore } from '../store'
 import { HttpError } from '../http'
 import { cancelBooking, createBooking, rateBooking } from './bookings'
-import { BOARDING_MS, OFFER_LEAD_MS, acceptOffer, checkInDriver, declineOffer, dispatchTick } from './dispatch'
+import { BOARDING_MS, HELP_BAY, HELP_EXTRA_MS, OFFER_LEAD_MS, acceptOffer, checkInDriver, declineOffer, dispatchTick } from './dispatch'
 import { buildBoard } from './board'
-import { bookingView } from './views'
+import { bookingView, poolView } from './views'
 
 function setup(demoClock = '09:00') {
   let real = Date.UTC(2026, 11, 5, 6, 0, 0)
@@ -29,6 +29,52 @@ const ride = (over: Partial<CreateBookingRequest> = {}): CreateBookingRequest =>
   drop: { lat: 18.5915, lng: 73.6872, label: 'Phase 3 North' },
   lang: 'en',
   ...over,
+})
+
+describe('help boarding', () => {
+  const nearby = (name: string, over: Partial<CreateBookingRequest> = {}) => ride({ riderName: name, drop: { lat: 18.5908, lng: 73.6876, label: 'Phase 3 North' }, ...over })
+
+  test('a pool with a rider who needs help takes 3, not 4', () => {
+    const { deps, store } = setup()
+    const first = createBooking(deps, nearby('Asha', { needsHelp: true }))
+    createBooking(deps, nearby('Rohan'))
+    createBooking(deps, nearby('Meera'))
+    const fourth = createBooking(deps, nearby('Kunal'))
+    expect(fourth.poolId).not.toBe(first.poolId)
+    const view = poolView(store, store.pools.byId(first.poolId)!)
+    expect(view.needsHelp).toBe(true)
+    expect(view.capacity).toBe(3)
+    expect(view.riders.filter((r) => r.needsHelp).map((r) => r.name)).toEqual(['Asha'])
+    expect(bookingView(store, first).needsHelp).toBe(true)
+  })
+
+  test('a rider who needs help joins a pool only if it has room for 3', () => {
+    const { deps } = setup()
+    const a = createBooking(deps, nearby('Rohan'))
+    createBooking(deps, nearby('Meera'))
+    createBooking(deps, nearby('Kunal'))
+    const helped = createBooking(deps, nearby('Asha', { needsHelp: true }))
+    expect(helped.poolId).not.toBe(a.poolId)
+  })
+
+  test('gets the bay nearest the exit and two extra minutes to board', () => {
+    const { deps, store, advance, clock } = setup()
+    const booking = createBooking(deps, ride({ needsHelp: true }))
+    const driver = checkInDriver(deps, { name: 'Santosh Pawar', plate: 'MH 12 QR 4821', stationId: 'maan', lang: 'en' })
+    advance(Math.max(0, booking.arriveAt - OFFER_LEAD_MS - clock.now()) + 1000)
+    dispatchTick(deps)
+    const pool = acceptOffer(deps, store.drivers.byId(driver.id)!)
+    expect(pool.bay).toBe(HELP_BAY)
+
+    advance(booking.arriveAt - clock.now() + 1000)
+    dispatchTick(deps)
+    advance(BOARDING_MS + 1000)
+    dispatchTick(deps)
+    expect(store.bookings.byId(booking.id)?.status).toBe('boarding')
+    advance(HELP_EXTRA_MS)
+    dispatchTick(deps)
+    expect(store.bookings.byId(booking.id)?.status).toBe('riding')
+  })
 })
 
 describe('booking → pool → dispatch', () => {
@@ -61,7 +107,8 @@ describe('booking → pool → dispatch', () => {
     expect(offered?.status).toBe('offered')
 
     const pool = acceptOffer(deps, offered!)
-    expect(pool.bay).toBe(1)
+    // Bay 1, nearest the exit, is kept for riders who need help boarding.
+    expect(pool.bay).toBe(2)
     expect(store.bookings.byId(booking.id)?.status).toBe('assigned')
     expect(buildBoard(PUNE_METRO, store, clock, 'maan').pools[0].driver?.plate).toBe('MH 12 QR 4821')
 
