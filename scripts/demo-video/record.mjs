@@ -189,7 +189,8 @@ await scene('s6', async (page, go, at) => {
 // 7. Ops dashboard: demand, feeder proposal, daily brief
 await scene('s7', async (page, go, at) => {
   await page.goto(`${WEB}/#/ops?station=maan`)
-  await page.waitForTimeout(3000)
+  // The demand map needs its tiles from tiles.openfreemap.org before the shot starts.
+  await page.waitForTimeout(8000)
   go()
   await label(page, 'Maha Metro dashboard', 'Where riders really go after the station')
   await at(5.6)
