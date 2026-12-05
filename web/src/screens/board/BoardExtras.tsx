@@ -1,11 +1,13 @@
 import type { PoolView } from '@onward/shared'
 import { Icon } from '../../components/Icon'
 import { formatIst } from './serverTime'
+import { boardAreaLabel } from './stations'
 import './board-extras.css'
 
 /** Small additions to the exit board: the women-only and help tags, and return pickups. */
 
-const RETURNS_MAX = 3
+/** Rows that fit above the "Talk to the board" button. */
+const RETURNS_MAX = 2
 
 export function WomenTag({ compact = false }: { compact?: boolean }) {
   return (
@@ -27,7 +29,7 @@ export function HelpTag({ compact = false }: { compact?: boolean }) {
 }
 
 /** Return trips (home → metro): autos leave the stand to fetch riders, so no bay. */
-export function ReturnPickups({ pools }: { pools: readonly PoolView[] }) {
+export function ReturnPickups({ pools, stationId }: { pools: readonly PoolView[]; stationId: string }) {
   const shown = pools.slice(0, RETURNS_MAX)
   const more = pools.length - shown.length
   return (
@@ -39,7 +41,9 @@ export function ReturnPickups({ pools }: { pools: readonly PoolView[] }) {
         {shown.map((pool) => (
           <li key={pool.id} className="b-returns__item">
             <div className="b-returns__main">
-              <span className="b-returns__area">{pool.label}</span>
+              <span className="b-returns__area" title={pool.label}>
+                {boardAreaLabel(pool.label, stationId)}
+              </span>
               <span className="b-returns__meta">
                 <Icon name="users" size={16} />
                 {pool.riders.length} · by <span className="mono">{formatIst(pool.meetAt)}</span>

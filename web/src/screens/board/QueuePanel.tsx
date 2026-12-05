@@ -19,9 +19,10 @@ function tagFor(driver: DriverView, isNext: boolean): QueueTag {
 interface QueuePanelProps {
   queue: DriverView[]
   returns: readonly PoolView[]
+  stationId: string
 }
 
-export function QueuePanel({ queue, returns }: QueuePanelProps) {
+export function QueuePanel({ queue, returns, stationId }: QueuePanelProps) {
   const shown = queue.slice(0, returns.length > 0 ? QUEUE_MAX_WITH_RETURNS : QUEUE_MAX)
   const more = queue.length - shown.length
   const nextId = queue.find((d) => d.status === 'queued')?.id ?? null
@@ -58,7 +59,7 @@ export function QueuePanel({ queue, returns }: QueuePanelProps) {
           {more > 0 && <li className="b-queue__more">+{more} more in line</li>}
         </ol>
       )}
-      {returns.length > 0 && <ReturnPickups pools={returns} />}
+      {returns.length > 0 && <ReturnPickups pools={returns} stationId={stationId} />}
       <div className="b-queue__join">
         <Icon name="qr" size={26} />
         <span>

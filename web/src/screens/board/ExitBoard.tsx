@@ -67,7 +67,7 @@ export function ExitBoard() {
           <>
             <TrainPanel board={board} serverNow={serverNow} />
             <BayGrid board={board} />
-            <QueuePanel queue={board.queue} returns={returns} />
+            <QueuePanel queue={board.queue} returns={returns} stationId={stationId} />
             <Ticker board={board} />
             {!embed && <WalkUpKiosk stationId={stationId} />}
             {!embed && (
