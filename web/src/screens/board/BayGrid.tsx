@@ -10,7 +10,7 @@ const FILLING_MAX = 3
 type BayState = 'waiting' | 'boarding'
 
 const STATE_LABEL: Record<BayState, { en: string; mr: string; icon: 'clock' | 'users' }> = {
-  waiting: { en: 'Waiting for metro', mr: 'मेट्रोची वाट', icon: 'clock' },
+  waiting: { en: 'Metro due', mr: 'मेट्रोची वाट', icon: 'clock' },
   boarding: { en: 'Board now', mr: 'बसा', icon: 'users' },
 }
 
@@ -99,11 +99,13 @@ function FillingNow({ pools }: { pools: PoolView[] }) {
         <ul className="b-filling__list">
           {shown.map((pool) => (
             <li key={pool.id}>
-              <span className="b-filling__area">{pool.label}</span>
+              <span className="b-filling__top">
+                <span className="b-filling__area">{pool.label}</span>
+                {pool.womenOnly && <WomenTag compact />}
+              </span>
               <span className="b-filling__meta">
                 <SeatDots filled={Math.min(pool.riders.length, AUTO_CAPACITY)} size={14} />
                 {pool.riders.length} {pool.riders.length === 1 ? 'rider' : 'riders'} · <span className="mono">{formatIst(pool.arriveAt)}</span>
-                {pool.womenOnly && <WomenTag compact />}
               </span>
             </li>
           ))}

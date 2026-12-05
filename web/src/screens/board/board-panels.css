@@ -299,6 +299,15 @@
   font-weight: 700;
   color: var(--text-on-dark-2);
 }
+.b-filling__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.b-filling__top .b-women {
+  flex: none;
+}
 .b-filling__area {
   font-size: 20px;
   font-weight: 700;
@@ -313,6 +322,7 @@
   font-size: 16px;
   color: var(--text-on-dark-2);
   white-space: nowrap;
+  overflow: hidden;
 }
 
 /* Queue states */
