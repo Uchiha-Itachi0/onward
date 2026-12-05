@@ -94,6 +94,7 @@ export function useRider() {
           return
         }
         setDirectionState(b.direction)
+        setTrip({ from: b.fromStationId, to: b.toStationId })
         setBooking(b)
       })
       .catch(() => localStorage.removeItem(BOOKING_KEY))

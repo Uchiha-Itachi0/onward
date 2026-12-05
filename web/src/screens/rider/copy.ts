@@ -55,6 +55,13 @@ export interface RiderCopy {
   fromGoogle: string
   openInMaps: string
   osm: string
+  shareTrip: string
+  sos: string
+  sosConfirm: string
+  shareText: (trip: { plate: string | null; driver: string | null; from: string; to: string; code: string; at: string }) => string
+  payDriver: () => string
+  payHow: string
+  copied: string
 }
 
 export const COPY: Record<Lang, RiderCopy> = {
@@ -107,6 +114,16 @@ export const COPY: Record<Lang, RiderCopy> = {
     fromGoogle: 'Results from Google Maps',
     openInMaps: 'Open in Google Maps',
     osm: '© OpenStreetMap',
+    shareTrip: 'Share trip',
+    sos: 'SOS 112',
+    sosConfirm: 'Call 112, the emergency helpline?',
+    shareText: (x) =>
+      `I'm taking an Onward shared auto from ${x.from} to ${x.to} at ${x.at}.` +
+      (x.plate ? ` Auto ${x.plate}${x.driver ? `, driver ${x.driver}` : ''}.` : ' Auto not assigned yet.') +
+      ` Pickup code ${x.code}.`,
+    payDriver: () => 'Pay the driver when you get off',
+    payHow: 'UPI or cash · fixed split, no bargaining',
+    copied: 'Trip details copied',
   },
   hi: {
     langLabel: 'हिंदी',
@@ -157,6 +174,16 @@ export const COPY: Record<Lang, RiderCopy> = {
     fromGoogle: 'Google Maps से नतीजे',
     openInMaps: 'Google Maps में खोलें',
     osm: '© OpenStreetMap',
+    shareTrip: 'यात्रा शेयर करें',
+    sos: 'SOS 112',
+    sosConfirm: 'आपातकालीन हेल्पलाइन 112 पर कॉल करें?',
+    shareText: (x) =>
+      `मैं Onward शेयर्ड ऑटो से ${x.from} से ${x.to} जा रहा/रही हूँ, ${x.at} बजे.` +
+      (x.plate ? ` ऑटो ${x.plate}${x.driver ? `, ड्राइवर ${x.driver}` : ''}.` : ' ऑटो अभी तय नहीं हुआ.') +
+      ` पिकअप कोड ${x.code}.`,
+    payDriver: () => 'उतरते समय ड्राइवर को भुगतान करें',
+    payHow: 'UPI या नकद · किराया तय है, मोलभाव नहीं',
+    copied: 'यात्रा की जानकारी कॉपी हुई',
   },
   mr: {
     langLabel: 'मराठी',
@@ -207,6 +234,16 @@ export const COPY: Record<Lang, RiderCopy> = {
     fromGoogle: 'Google Maps वरचे निकाल',
     openInMaps: 'Google Maps मध्ये उघडा',
     osm: '© OpenStreetMap',
+    shareTrip: 'प्रवास शेअर करा',
+    sos: 'SOS 112',
+    sosConfirm: 'आपत्कालीन हेल्पलाइन 112 ला कॉल करायचा?',
+    shareText: (x) =>
+      `मी Onward शेअर रिक्षाने ${x.from} ते ${x.to} जात आहे, ${x.at} वाजता.` +
+      (x.plate ? ` रिक्षा ${x.plate}${x.driver ? `, चालक ${x.driver}` : ''}.` : ' रिक्षा अजून ठरली नाही.') +
+      ` पिकअप कोड ${x.code}.`,
+    payDriver: () => 'उतरताना चालकाला पैसे द्या',
+    payHow: 'UPI किंवा रोख · भाडं ठरलेलं, घासाघीस नाही',
+    copied: 'प्रवासाची माहिती कॉपी झाली',
   },
 }
 

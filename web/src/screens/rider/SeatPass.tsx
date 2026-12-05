@@ -1,6 +1,7 @@
 import type { BookingView, Lang } from '@onward/shared'
 import { Icon } from '../../components/Icon'
 import { Plate } from '../../components/ui'
+import { useState } from 'react'
 import { useNow } from '../../lib/route'
 import type { RiderCopy } from './copy'
 import { istTime, stationLabel } from './format'
@@ -74,7 +75,14 @@ export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onC
           {booking.fare.meter > booking.fare.perRider && <s>₹{booking.fare.meter}</s>}
         </span>
       </div>
+      {booking.status !== 'cancelled' && (
+        <div className="pass__pay">
+          <strong>{t.payDriver()}</strong>
+          <span>{t.payHow}</span>
+        </div>
+      )}
       <Savings t={t} savings={booking.savings} savedThisMonth={savedThisMonth} />
+      {booking.status !== 'done' && booking.status !== 'cancelled' && <SafetyBar t={t} lang={lang} booking={booking} />}
       {booking.status !== 'riding' && booking.status !== 'done' && (
         <div className="pass__countdown">
           <Icon name={toMetro ? 'pin' : 'train'} size={18} />
@@ -135,6 +143,53 @@ function Savings({ t, savings, savedThisMonth }: { t: RiderCopy; savings: Bookin
     <div className="pass__save">
       {parts.length > 0 && <strong>{parts.join(' · ')}</strong>}
       {savedThisMonth > 0 && <span>{t.savedThisMonth(savedThisMonth)}</span>}
+    </div>
+  )
+}
+
+/** Share the trip with family (native share sheet, else copy) and a one-tap call to 112. */
+function SafetyBar({ t, lang, booking }: { t: RiderCopy; lang: Lang; booking: BookingView }) {
+  const [copied, setCopied] = useState(false)
+  const toMetro = booking.direction === 'to_metro'
+  const station = stationLabel(toMetro ? booking.fromStationId : booking.toStationId, lang)
+  const text = t.shareText({
+    plate: booking.driver?.plate ?? null,
+    driver: booking.driver?.name ?? null,
+    from: toMetro ? booking.dropLabel : station,
+    to: toMetro ? station : booking.dropLabel,
+    code: booking.pickupCode,
+    at: istTime(booking.meetAt),
+  })
+  const share = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Onward trip', text })
+        return
+      } catch {
+        // Cancelled or unsupported: fall through to copying.
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    } catch {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
+    }
+  }
+  const sos = () => {
+    if (window.confirm(t.sosConfirm)) window.location.href = 'tel:112'
+  }
+  return (
+    <div className="pass__safety">
+      <button type="button" className="pass__safety-btn" onClick={() => void share()}>
+        <Icon name="share" size={16} />
+        {copied ? t.copied : t.shareTrip}
+      </button>
+      <button type="button" className="pass__safety-btn pass__safety-btn--sos" onClick={sos}>
+        <Icon name="phone" size={16} />
+        {t.sos}
+      </button>
     </div>
   )
 }

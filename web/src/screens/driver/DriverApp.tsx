@@ -8,6 +8,7 @@ import { DRIVER_COPY, type DriverCopy, type DriverLang } from './copy'
 import { OfferSheet } from './OfferSheet'
 import { QueueView } from './QueueView'
 import { AssignedSheet, AwaySheet } from './RideSheets'
+import { useTodayEarnings } from './useTodayEarnings'
 import { useDriverSession, type CheckInDraft, type DriverSessionApi } from './useDriverSession'
 import './driver.css'
 import './driver-checkin.css'
@@ -104,10 +105,11 @@ function LiveDriver({ s, session, t, lang }: { s: DriverSessionApi; session: Liv
   const { board, offsetMs } = useStationBoard(driver.stationId)
   const offer = driver.status === 'offered' ? driver.offer : null
   const assignedPool = driver.status === 'assigned' ? (pool ?? lastRide) : null
+  const today = useTodayEarnings(pool ?? lastRide)
 
   return (
     <>
-      <QueueView t={t} driver={driver} board={board} dim={driver.status !== 'queued'} busy={s.busy} onLeave={() => void s.act('leave')} />
+      <QueueView t={t} driver={driver} board={board} dim={driver.status !== 'queued'} busy={s.busy} today={today} onLeave={() => void s.act('leave')} />
       {offer && (
         <OfferSheet
           key={`${offer.poolId}-${offer.expiresAt}`}

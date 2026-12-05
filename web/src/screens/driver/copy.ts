@@ -21,6 +21,7 @@ export interface DriverCopy {
   retry: string
   checkInAgain: string
   yourPlace: string
+  today: (rides: number, rupees: number) => string
   ahead: (n: number) => string
   outOfQueue: string
   nextMetro: string
@@ -98,6 +99,7 @@ export const DRIVER_COPY: Record<DriverLang, DriverCopy> = {
     retry: 'Try again',
     checkInAgain: 'Check in again',
     yourPlace: 'Your place in line',
+    today: (n, r) => `Today: ${n} ${n === 1 ? 'ride' : 'rides'} · ₹${r} earned`,
     ahead: (n) => (n === 0 ? 'You are first. The next ride is yours.' : `${n} ${n === 1 ? 'auto' : 'autos'} ahead of you`),
     outOfQueue: 'Not in line right now',
     nextMetro: 'Next metro',
@@ -174,6 +176,7 @@ export const DRIVER_COPY: Record<DriverLang, DriverCopy> = {
     retry: 'पुन्हा प्रयत्न करा',
     checkInAgain: 'पुन्हा चेक-इन करा',
     yourPlace: 'रांगेत तुमचा नंबर',
+    today: (n, r) => `आज: ${n} भाडी · ₹${r} कमाई`,
     ahead: (n) => (n === 0 ? 'तुम्ही पहिले आहात. पुढचं भाडं तुमचं.' : `तुमच्या पुढे ${n} रिक्षा`),
     outOfQueue: 'सध्या रांगेत नाही',
     nextMetro: 'पुढची मेट्रो',

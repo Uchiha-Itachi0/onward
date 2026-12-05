@@ -52,7 +52,7 @@ export function ExitBoard() {
 
   return (
     <div className="board-stage">
-      <div className="board" style={{ transform: `scale(${scale})` }}>
+      <div className="board" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         <BoardHeader
           station={station}
           stationId={stationId}

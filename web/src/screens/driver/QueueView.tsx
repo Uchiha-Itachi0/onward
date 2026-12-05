@@ -11,6 +11,7 @@ interface QueueViewProps {
   board: BoardView | null
   dim: boolean
   busy: boolean
+  today: { rides: number; rupees: number }
   onLeave: () => void
 }
 
@@ -30,7 +31,7 @@ function demandByArea(pools: readonly PoolView[]): AreaDemand[] {
     .slice(0, DEMAND_ROWS)
 }
 
-export function QueueView({ t, driver, board, dim, busy, onLeave }: QueueViewProps) {
+export function QueueView({ t, driver, board, dim, busy, today, onLeave }: QueueViewProps) {
   const position = driver.position
   const inLine = driver.status === 'queued' || driver.status === 'offered'
   return (
@@ -42,6 +43,7 @@ export function QueueView({ t, driver, board, dim, busy, onLeave }: QueueViewPro
       </div>
       <div className="d-queue__ahead">{position !== null ? t.ahead(position - 1) : t.outOfQueue}</div>
       <QueueDots driver={driver} queue={board?.queue ?? []} />
+      {today.rides > 0 && <div className="d-queue__today mono">{t.today(today.rides, today.rupees)}</div>}
       <NextTrain t={t} board={board} />
       {inLine && (
         <button className="d-btn d-btn--ghost d-queue__leave" onClick={onLeave} disabled={busy}>

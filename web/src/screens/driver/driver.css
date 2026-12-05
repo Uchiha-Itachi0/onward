@@ -241,3 +241,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.d-queue__today {
+  align-self: flex-start;
+  width: fit-content;
+  display: inline-block;
+  margin: -8px 0 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(43 184 240 / 0.14);
+  color: #9fe0fa;
+  font-size: 14px;
+  font-weight: 600;
+}
