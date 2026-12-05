@@ -8,6 +8,5 @@ dist
 .DS_Store
 .env.*
 !.env.example
-.claude/settings.local.json
 *.log
 coverage
