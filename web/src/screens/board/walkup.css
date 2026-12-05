@@ -1,24 +1,31 @@
 /* Walk-up kiosk on the 1920x1080 stand screen */
 .wk-launch {
   position: absolute;
-  right: 40px;
-  bottom: 215px;
+  right: 32px;
+  bottom: 208px;
   z-index: 20;
+  width: 400px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 18px 30px;
+  padding: 16px 22px;
   border: 0;
   border-radius: 999px;
   background: var(--pink);
   color: #fff;
   font: inherit;
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 800;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
   box-shadow: var(--shadow-pink);
   cursor: pointer;
   animation: wk-pulse 2.4s ease-in-out infinite;
+}
+.wk-launch > svg {
+  flex: none;
 }
 .wk-launch small {
   display: block;

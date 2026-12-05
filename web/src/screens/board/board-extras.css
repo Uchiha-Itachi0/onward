@@ -1,46 +1,5 @@
 /* Exit board additions: sound toggle, women-only tag, return pickups (extends board-panels.css) */
 
-/* Sound toggle in the header */
-.b-sound {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 18px 8px 14px;
-  border-radius: var(--r-pill);
-  border: 2px solid var(--accent);
-  background: rgb(249 28 145 / 0.12);
-  color: var(--text-on-dark);
-  font: inherit;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.b-sound > span {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.15;
-}
-.b-sound small {
-  font-size: 14px;
-}
-.b-sound.is-on {
-  border-color: var(--go-bright);
-  background: rgb(43 184 240 / 0.12);
-  color: var(--go-bright);
-}
-.b-sound.is-speaking svg {
-  animation: speak 1.2s ease-in-out infinite;
-}
-.b-sound--muted {
-  padding: 8px;
-  border-color: var(--night-line);
-  background: var(--night-2);
-  color: var(--text-on-dark-3);
-  cursor: default;
-}
-
-/* Women-only tag: Purple Line colour */
 .b-women {
   display: inline-flex;
   align-items: baseline;

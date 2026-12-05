@@ -18,7 +18,7 @@
   grid-template-rows: 1fr auto;
   column-gap: 22px;
   row-gap: 10px;
-  padding: 22px 24px 20px;
+  padding: 18px 22px 16px;
   border-radius: 24px;
   background: var(--night-2);
   border: 2px solid var(--night-line);
@@ -42,7 +42,7 @@
 .b-bay__num {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 104px;
+  font-size: 92px;
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: #fff;
@@ -71,7 +71,9 @@
 .b-bay__row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
   margin-top: 6px;
   color: var(--text-on-dark-3);
 }
@@ -284,6 +286,7 @@
 .b-filling__list li {
   flex: 1;
   min-width: 0;
+  max-width: 260px;
   display: flex;
   flex-direction: column;
   gap: 4px;

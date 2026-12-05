@@ -128,6 +128,8 @@ export const api = {
   walkUpOptions: (stationId: string) => call<WalkUpOption[]>(`/board/${stationId}/walkup`),
   walkUp: (stationId: string, body: { text?: string; poolId?: string; lang: string }) => post<WalkUpReply>(`/board/${stationId}/walkup`, body),
   delay: (stationId: string, trainId: string, minutes: number) => post<{ trainId: string; minutes: number; pools: number }>(`/ops/${stationId}/delay`, { trainId, minutes }),
+  /** Demo: skip the server clock forward. */
+  advanceClock: (minutes: number) => post<{ now: string; minuteOfDay: number }>('/demo/clock', { minutes }),
   brief: (stationId: string) => post<StationBrief>(`/ops/${stationId}/brief`, {}),
   askOps: (stationId: string, question: string) => post<{ answer: string }>(`/ops/${stationId}/ask`, { question }),
 }

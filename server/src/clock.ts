@@ -11,11 +11,13 @@ export interface Clock {
   minuteOfDay(at?: number): number
   /** Epoch ms for a given IST minute-of-day on the current IST day. */
   atMinute(minute: number): number
+  /** Demo only: jump the clock forward. Returns the new now. */
+  advance(ms: number): number
 }
 
 export function createClock(demoClock?: string, real: () => number = Date.now): Clock {
   const bootReal = real()
-  const offsetMs = demoClock ? demoOffset(demoClock, bootReal) : 0
+  let offsetMs = demoClock ? demoOffset(demoClock, bootReal) : 0
   const now = () => real() + offsetMs
 
   const minuteOfDay = (at = now()) => {
@@ -28,7 +30,12 @@ export function createClock(demoClock?: string, real: () => number = Date.now): 
     return n + (minute - minuteOfDay(n)) * 60_000 - (((n + IST_OFFSET_MIN * 60_000) % 60_000))
   }
 
-  return { now, minuteOfDay, atMinute }
+  const advance = (ms: number) => {
+    offsetMs += Math.max(0, ms)
+    return now()
+  }
+
+  return { now, minuteOfDay, atMinute, advance }
 }
 
 function demoOffset(hhmm: string, realNow: number): number {

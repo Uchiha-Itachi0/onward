@@ -22,4 +22,12 @@ describe('clock', () => {
     const clock = createClock('09:30', () => REAL)
     expect(clock.minuteOfDay(clock.atMinute(600))).toBe(600)
   })
+
+  test('advance skips the clock forward and never back', () => {
+    const clock = createClock('09:30', () => REAL)
+    clock.advance(15 * 60_000)
+    expect(clock.minuteOfDay()).toBe(585)
+    clock.advance(-60 * 60_000)
+    expect(clock.minuteOfDay()).toBe(585)
+  })
 })

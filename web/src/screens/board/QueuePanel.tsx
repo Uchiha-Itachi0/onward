@@ -3,9 +3,10 @@ import { Icon } from '../../components/Icon'
 import { ReturnPickups } from './BoardExtras'
 import { firstName } from './stations'
 
-const QUEUE_MAX = 8
+/** Rows that fit above the "Talk to the board" button. */
+const QUEUE_MAX = 5
 /** Return pickups share the column, so the queue list gives up a few rows. */
-const QUEUE_MAX_WITH_RETURNS = 4
+const QUEUE_MAX_WITH_RETURNS = 2
 
 type QueueTag = { kind: 'next' | 'offered' | 'waiting'; en: string }
 

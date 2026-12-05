@@ -1,0 +1,123 @@
+/* Hover-only operator controls, over the ticker's speaker corner */
+.bc {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 25;
+  width: 120px;
+  height: 100px;
+}
+.bc__handle {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+}
+.bc__panel {
+  position: absolute;
+  left: 24px;
+  bottom: 112px;
+  width: 560px;
+  display: grid;
+  gap: 18px;
+  padding: 24px 26px;
+  border-radius: 24px;
+  background: var(--night-2);
+  border: 2px solid var(--night-line);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s;
+}
+/* A bridge so the pointer can travel from the corner to the panel without it closing. */
+.bc__panel::after {
+  content: '';
+  position: absolute;
+  left: -24px;
+  right: 0;
+  top: 100%;
+  height: 112px;
+}
+.bc:hover .bc__panel,
+.bc:has(:focus-visible) .bc__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s, transform 0.18s;
+}
+.bc__group {
+  display: grid;
+  gap: 10px;
+}
+.bc__label {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-3);
+  display: flex;
+  justify-content: space-between;
+}
+.bc__label .mono {
+  letter-spacing: 0;
+  color: var(--text-on-dark-2);
+}
+.bc__row {
+  display: flex;
+  gap: 10px;
+}
+.bc__btn,
+.bc__chip {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 2px solid var(--night-line);
+  background: var(--night-3);
+  color: var(--text-on-dark);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bc__chip[lang='mr'],
+.bc__chip[lang='hi'] {
+  font-family: var(--font-deva);
+}
+.bc__btn:hover:not(:disabled),
+.bc__chip:hover {
+  border-color: var(--text-on-dark-3);
+}
+.bc__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.bc__btn.is-on,
+.bc__chip.is-on {
+  border-color: var(--go-bright);
+  background: rgb(43 184 240 / 0.14);
+  color: var(--go-bright);
+}
+.bc__btn--go {
+  flex: 1.6;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.bc__btn--stop {
+  flex: 1.6;
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.bc__note {
+  font-size: 16px;
+  color: var(--text-on-dark-2);
+}

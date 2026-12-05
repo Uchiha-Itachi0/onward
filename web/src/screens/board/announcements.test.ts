@@ -43,7 +43,7 @@ describe('poolsNewlyAtBay', () => {
 describe('bayAnnouncement', () => {
   test('reads the bay and area in Marathi and English', () => {
     const a = bayAnnouncement(pool({ id: 'x' }))
-    expect(a).toEqual({ poolId: 'x', mr: 'बे 2, Phase 3 North, रिक्षा तयार आहे.', en: 'Bay 2, Phase 3 North, autos are ready.' })
+    expect(a).toEqual({ poolId: 'x', mr: 'बे 2, Phase 3 North, रिक्षा तयार आहे.', hi: 'बे 2, Phase 3 North, ऑटो तैयार है.', en: 'Bay 2, Phase 3 North, autos are ready.' })
   })
 
   test('mentions women-only pools', () => {

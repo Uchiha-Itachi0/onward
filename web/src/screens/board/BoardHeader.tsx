@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
 import type { Station } from '@onward/shared'
+import { Icon } from '../../components/Icon'
 import { Logo } from '../../components/ui'
 import { setHashParam } from '../../lib/route'
 import { istParts, pad2 } from './serverTime'
@@ -12,19 +12,21 @@ interface BoardHeaderProps {
   serverNow: number | null
   showSwitcher: boolean
   reconnecting: boolean
-  /** Announcement control (button, or a muted icon when embedded). */
-  sound: ReactNode
+  /** Automatic announcements are on: shown as a small badge. */
+  announcing: boolean
 }
 
-export function BoardHeader({ station, stationId, serverNow, showSwitcher, reconnecting, sound }: BoardHeaderProps) {
+export function BoardHeader({ station, stationId, serverNow, showSwitcher, reconnecting, announcing }: BoardHeaderProps) {
   return (
     <header className="b-head">
       <Logo size={64} tone="dark" />
       <div className="b-head__where">
-        <span>
-          <i className="b-line-dot" style={{ borderColor: stationColor(stationId) }} /> {station?.name ?? 'Unknown station'} · Shared auto stand
+        <span className="b-head__name">
+          <i className="b-line-dot" style={{ borderColor: stationColor(stationId) }} /> {station?.name ?? 'Unknown station'}
         </span>
-        <small lang="mr">{station ? `${stationNameMr(station)} · शेअर रिक्षा स्टँड` : 'अज्ञात स्टेशन'}</small>
+        <small>
+          Shared auto stand · <span lang="mr">{station ? `${stationNameMr(station)} · शेअर रिक्षा स्टँड` : 'अज्ञात स्टेशन'}</span>
+        </small>
       </div>
       <div className="b-head__side">
         {reconnecting && (
@@ -32,7 +34,11 @@ export function BoardHeader({ station, stationId, serverNow, showSwitcher, recon
             Reconnecting… <small lang="mr">पुन्हा जोडत आहे</small>
           </span>
         )}
-        {sound}
+        {announcing && (
+          <span className="b-head__on" title="Announcements on">
+            <Icon name="speaker" size={22} /> Announcements on
+          </span>
+        )}
         {showSwitcher && <StationSwitcher stationId={stationId} />}
       </div>
       <BoardClock serverNow={serverNow} />

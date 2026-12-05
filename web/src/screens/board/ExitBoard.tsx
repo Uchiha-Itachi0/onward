@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConnection } from '../../lib/live'
 import { useRoute } from '../../lib/route'
-import { returnPickups } from './announcements'
+import { returnPickups, type AnnounceLang } from './announcements'
 import { BayGrid } from './BayGrid'
-import { SoundToggle } from './BoardExtras'
+import { BoardControls } from './BoardControls'
 import { BoardHeader } from './BoardHeader'
 import { QueuePanel } from './QueuePanel'
 import { Ticker } from './Ticker'
@@ -48,7 +48,8 @@ export function ExitBoard() {
   // Embedded boards (showcase frames) stay silent: no button, just a muted icon.
   const [soundOn, setSoundOn] = useState(false)
   const announcing = soundOn && !embed
-  const { speaking } = useAnnouncements(board, announcing)
+  const [langs, setLangs] = useState<AnnounceLang[]>(['mr', 'en'])
+  const { speaking, announce, stop } = useAnnouncements(board, announcing, langs)
   const returns = useMemo(() => (board ? returnPickups(board.pools) : []), [board])
 
   return (
@@ -60,7 +61,7 @@ export function ExitBoard() {
           serverNow={offsetMs === null ? null : serverNow}
           showSwitcher={!embed}
           reconnecting={reconnecting}
-          sound={<SoundToggle embed={embed} enabled={announcing} speaking={speaking !== null} onToggle={() => setSoundOn((on) => !on)} />}
+          announcing={announcing}
         />
         {board ? (
           <>
@@ -69,6 +70,19 @@ export function ExitBoard() {
             <QueuePanel queue={board.queue} returns={returns} />
             <Ticker board={board} />
             {!embed && <WalkUpKiosk stationId={stationId} />}
+            {!embed && (
+              <BoardControls
+                board={board}
+                serverNow={serverNow}
+                autoOn={announcing}
+                onAutoToggle={() => setSoundOn((on) => !on)}
+                langs={langs}
+                onLangsChange={setLangs}
+                speaking={speaking !== null}
+                announce={announce}
+                stop={stop}
+              />
+            )}
           </>
         ) : (
           <BoardStatus stationKnown={station !== null} error={error} />

@@ -69,6 +69,14 @@ export function createRoutes(deps: RouteDeps): Router {
     ok(res, { gemini: gemini.enabled, liveModel: gemini.liveModel, demoClock: deps.demoClock, minuteOfDay: clock.minuteOfDay(), now: new Date(clock.now()).toISOString() }),
   )
 
+  /** Demo control on the exit board: skip the clock forward so trains and autos move on. */
+  r.post('/demo/clock', limiter(30), (req, res) => {
+    const { minutes } = parse(z.object({ minutes: z.number().int().min(1).max(120) }), req.body)
+    const now = clock.advance(minutes * minute)
+    store.pools.activeStations().forEach(notify)
+    ok(res, { now: new Date(now).toISOString(), minuteOfDay: clock.minuteOfDay() })
+  })
+
   r.get('/network', (_req, res) => ok(res, network))
 
   r.get('/journey', (req, res) => {

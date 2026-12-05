@@ -40,3 +40,14 @@ export function previousStation(trainId: string, stationId: string): Station | n
 export const stationsAway = (minutes: number): number => Math.max(0, Math.ceil(minutes / MINUTES_PER_HOP))
 
 export const firstName = (name: string): string => name.trim().split(/\s+/)[0] ?? name
+
+/**
+ * Area names on a station's own board drop the station's name, which the header already
+ * shows: "North-east of Hinjawadi Phase I" reads "North-east side" on that board.
+ */
+export function boardAreaLabel(label: string, stationId: string): string {
+  const name = stationById(stationId)?.name
+  if (!name) return label
+  const suffix = ` of ${name}`
+  return label.endsWith(suffix) ? `${label.slice(0, -suffix.length)} side` : label
+}
