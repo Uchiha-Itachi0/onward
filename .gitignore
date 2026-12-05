@@ -1,7 +1,8 @@
 node_modules
 dist
 .env
-data
+/data
+/server/data
 *.db
 *.db-*
 .DS_Store
