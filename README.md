@@ -2,6 +2,13 @@
 
 Your ride from the metro, booked before you arrive. Riders tell Onward (by voice or text, in English, Marathi or Hindi) their Pune Metro trip and where they're going after the station. Riders arriving on the same train and heading the same way are pooled into one shared auto, the first auto in the stand's queue gets the ride, and Maha Metro / PMPML get live last-mile demand data.
 
+## Live demo
+
+- App: https://onward-six-eta.vercel.app (rider `#/rider`, driver `#/driver`, exit board `#/board?station=maan`, dashboard `#/ops?station=maan`)
+- API: https://onward-api-eu.onrender.com/api/health
+
+The API runs on Render's free plan, which sleeps after ~15 minutes idle; open the app a minute before a demo to wake it.
+
 ## What's in the box
 
 | Folder | What it is |
@@ -76,6 +83,11 @@ Everything works. Typed chat uses a rule-based assistant ("from Vanaz to Maan", 
 | `SIMULATE` | `on` | Synthetic riders/drivers at `SIM_STATIONS` so stands look busy. Dashboard shows real vs simulated counts |
 | `PORT` | `8790` | API port |
 | `DB_PATH` | `data/onward.db` | SQLite file |
+
+## Deploy: Vercel (web) + Render (API)
+
+- **Render:** New → Blueprint → this repo. `render.yaml` creates `onward-api-eu` in Frankfurt (Gemini rejects server calls from Render's Singapore region). Add `GEMINI_API_KEY` under the service's Environment. `ALLOWED_ORIGINS` lists the web origins allowed to call the API.
+- **Vercel:** import the repo with preset *Other*; `vercel.json` builds only `web/`. Set `VITE_API_URL` (type *Config*) to the Render URL, then redeploy.
 
 ## Deploy to Cloud Run
 
