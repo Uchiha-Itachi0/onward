@@ -10,11 +10,21 @@ import type { ReportClassification } from './reports'
 
 const LANG_NAME: Record<Lang, string> = { en: 'English', hi: 'Hindi', mr: 'Marathi' }
 
+const RETRY_MS = 1200
+/** Overloaded (503) or rate-limited (429): worth one more try before falling back to rules. */
+const isBusy = (err: unknown) => [429, 503].includes((err as { status?: number }).status ?? 0)
+
 async function json<T>(ai: GoogleGenAI, model: string, parts: object[], schema: object, systemInstruction?: string): Promise<T> {
-  const res = await ai.models.generateContent({
-    model,
-    contents: [{ role: 'user', parts: parts as never }],
-    config: { responseMimeType: 'application/json', responseJsonSchema: schema, ...(systemInstruction ? { systemInstruction } : {}) },
+  const ask = () =>
+    ai.models.generateContent({
+      model,
+      contents: [{ role: 'user', parts: parts as never }],
+      config: { responseMimeType: 'application/json', responseJsonSchema: schema, ...(systemInstruction ? { systemInstruction } : {}) },
+    })
+  const res = await ask().catch(async (err: unknown) => {
+    if (!isBusy(err)) throw err
+    await new Promise((r) => setTimeout(r, RETRY_MS))
+    return ask()
   })
   return JSON.parse(res.text ?? '') as T
 }
@@ -109,7 +119,7 @@ export async function writeBrief(ai: GoogleGenAI, model: string, s: OpsSummary, 
     model,
     [{ text: `Write a one-page daily brief for the Maha Metro station manager at ${stationName}, from the last 24 h of shared-auto data (JSON):\n${JSON.stringify({ ...s, hexes: undefined, hourly: undefined })}` }],
     BRIEF_SCHEMA,
-    'You brief Pune transit managers. Use only numbers in the data. Plain words, no jargon. Mention rider reports and late trains if any. Say the data is partly simulated.',
+    `You brief Pune transit managers. Title: "${stationName} · daily shared-auto brief". Headline: the single most useful finding, one sentence. Points: 4-5 short facts, each with a number from the data (riders, rides, riders per auto, rupees saved, busiest area and hour, walk-ups, help-boarding riders, reports, late trains). Actions: 2-3 concrete next steps for the station team or PMPML. Use only numbers in the data; write rupees as ₹. Plain words, no jargon. If realRiders is below riders, end the last action with a note that the data is partly simulated.`,
   )
   return { ...b, source: 'gemini' }
 }

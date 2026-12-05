@@ -314,3 +314,7 @@
 .pass__report-err {
   color: #b00020 !important;
 }
+.pass__report > strong {
+  color: #3a1020;
+  font-size: 15px;
+}

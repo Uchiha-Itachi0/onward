@@ -89,7 +89,9 @@ await scene('s2', async (page, go, at) => {
 })
 
 // 3. Driver: queue + permit photo; then the badge riders see
-const driver = ONLY && !ONLY.includes('s3') ? null : await json('/drivers', { method: 'POST', body: JSON.stringify({ name: 'Ganesh Kale', plate: `MH 12 RT ${1000 + Math.floor(Math.random() * 8999)}`, stationId: 'maan', lang: 'mr' }) })
+const PLATE = process.env.PLATE ?? `MH 12 RT ${1000 + Math.floor(Math.random() * 8999)}`
+const PERMIT = process.env.PERMIT // a photo of a permit for PLATE (makePermit.cjs makes a labelled demo sample)
+const driver = ONLY && !ONLY.includes('s3') ? null : await json('/drivers', { method: 'POST', body: JSON.stringify({ name: 'Ganesh Kale', plate: PLATE, stationId: 'maan', lang: 'mr' }) })
 await scene('s3', async (page, go, at) => {
   await page.goto(`${WEB}/#/driver?station=maan`)
   await page.evaluate((d) => localStorage.setItem('onward.driver', JSON.stringify(d)), { id: driver.driver.id, token: driver.token })
@@ -104,6 +106,10 @@ await scene('s3', async (page, go, at) => {
   for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(200) }
   await page.locator('.d-permit__btn').hover().catch(() => {})
   await label(page, 'New · Gemini vision', 'Driver photographs their permit')
+  await at(11.6)
+  if (PERMIT) await page.locator('.d-permit input[type=file]').setInputFiles(PERMIT)
+  await at(14.2)
+  await label(page, 'Gemini read it', 'Plate matches · valid until Mar 2027')
   await at(18.2)
   await page.evaluate(([r, b]) => { localStorage.setItem('onward.rider', JSON.stringify({ id: r, name: 'Priya' })); localStorage.setItem('onward.booking', b) }, [riderId, bookingId])
   await page.goto(`${WEB}/#/rider`)
@@ -142,10 +148,11 @@ await scene('s5', async (page, go, at) => {
   await page.waitForTimeout(300)
   for (let i = 0; i < 4; i++) await page.mouse.wheel(0, 120)
   await page.click('.pass__report textarea')
-  await page.keyboard.type('He asked 80 rupees instead of the fare shown', { delay: 45 })
-  await at(8.2)
+  await page.keyboard.type('He asked 80 rupees instead of the fare shown', { delay: 28 })
+  await at(5.0)
   await page.click('.pass__report-send')
-  await label(page, 'Filed as a report', 'Category · amount asked · plate · severity')
+  await page.locator('.pass__report-done').waitFor({ timeout: 12000 }).catch(() => {})
+  await label(page, 'Filed by Gemini', 'Category · amount asked · plate · severity')
   await at(14.0)
   await page.goto(`${WEB}/#/ops?station=maan`)
   await page.waitForTimeout(1200)

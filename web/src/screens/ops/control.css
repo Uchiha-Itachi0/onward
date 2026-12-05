@@ -101,6 +101,7 @@
   font-size: 12px;
 }
 .cr-plate {
+  white-space: nowrap;
   padding: 1px 6px;
   border-radius: 4px;
   background: #fff;
