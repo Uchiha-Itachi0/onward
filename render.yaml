@@ -2,10 +2,11 @@
 # New → Blueprint → pick this repo. Paste GEMINI_API_KEY yourself when Render asks.
 services:
   - type: web
-    name: onward-api
+    name: onward-api-eu
     runtime: node
     plan: free
-    region: singapore
+    # Frankfurt: Gemini rejects server calls from Render's Singapore region ("User location is not supported").
+    region: frankfurt
     buildCommand: npm ci --include=dev && npm run build
     startCommand: node --disable-warning=ExperimentalWarning server/dist/server.mjs
     healthCheckPath: /api/health
@@ -17,7 +18,7 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: ALLOWED_ORIGINS
-        value: "*.vercel.app"
+        value: "https://onward-six-eta.vercel.app"
       - key: SIMULATE
         value: "on"
       - key: DB_PATH
