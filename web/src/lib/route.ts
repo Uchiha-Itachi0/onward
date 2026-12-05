@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type RouteName = 'landing' | 'rider' | 'driver' | 'board' | 'ops'
+export type RouteName = 'landing' | 'rider' | 'driver' | 'board' | 'ops' | 'trip'
 
 export interface Route {
   name: RouteName
@@ -10,7 +10,7 @@ export interface Route {
   params: URLSearchParams
 }
 
-const KNOWN: readonly RouteName[] = ['rider', 'driver', 'board', 'ops']
+const KNOWN: readonly RouteName[] = ['rider', 'driver', 'board', 'ops', 'trip']
 
 export function parseHash(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?')

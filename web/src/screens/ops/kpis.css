@@ -6,7 +6,7 @@
 }
 .kpis-minor {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
 }
 .kpi-minor {
@@ -22,6 +22,9 @@
 }
 .kpi-minor--aqua {
   --tone: var(--aqua);
+}
+.kpi-minor--pink {
+  --tone: var(--accent-deep);
 }
 .kpi-minor--purple {
   --tone: var(--purple);
@@ -56,6 +59,6 @@
 
 @media (max-width: 1180px) {
   .kpis-minor {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }

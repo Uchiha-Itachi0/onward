@@ -111,6 +111,7 @@ export const api = {
   book: (input: CreateBookingRequest) => post<BookingView>('/bookings', input),
   booking: (id: string) => call<BookingView>(`/bookings/${id}`),
   cancel: (id: string, riderId: string) => post<BookingView>(`/bookings/${id}/cancel`, { riderId }),
+  rate: (id: string, riderId: string, rating: 1 | -1) => post<BookingView>(`/bookings/${id}/rate`, { riderId, rating }),
   checkIn: (input: DriverCheckInInput) => post<DriverSession>('/drivers', input),
   driver: (id: string, token: string) => call<{ driver: DriverView; pool: PoolView | null }>(`/drivers/${id}`, { headers: driverHeaders(token) }),
   driverAction: (id: string, token: string, action: 'accept' | 'decline' | 'leave' | 'start') =>

@@ -45,6 +45,7 @@ export function OpsKpis({ kpis }: OpsKpisProps) {
           note={shareOf(kpis, kpis?.womenOnlyRides, 'shared with women only')}
         />
         <MinorKpi tone="navy" label="Real riders" value={kpis ? formatCount(kpis.realRiders) : PLACEHOLDER} note={realNote(kpis)} />
+        <MinorKpi tone="pink" label="Rider rating" value={kpis ? ratingValue(kpis) : PLACEHOLDER} note={ratingNote(kpis)} />
       </section>
     </div>
   )
@@ -53,6 +54,16 @@ export function OpsKpis({ kpis }: OpsKpisProps) {
 function shareOf(kpis: Kpis | null, part: number | undefined, what: string): string {
   if (!kpis || part === undefined || kpis.riders === 0) return what
   return `${Math.round((part / kpis.riders) * PERCENT)}% of riders · ${what}`
+}
+
+function ratingValue(kpis: Kpis): string {
+  const n = kpis.ratingsUp + kpis.ratingsDown
+  return n === 0 ? '–' : `${Math.round((kpis.ratingsUp / n) * PERCENT)}%`
+}
+
+function ratingNote(kpis: Kpis | null): string {
+  const n = kpis ? kpis.ratingsUp + kpis.ratingsDown : 0
+  return n === 0 ? 'Thumbs up after the ride' : `thumbs up · ${formatCount(n)} ratings`
 }
 
 function realNote(kpis: Kpis | null): string {
@@ -83,7 +94,7 @@ function Kpi({ label, value, suffix, delta, good }: KpiProps) {
 }
 
 interface MinorKpiProps {
-  tone: 'aqua' | 'purple' | 'navy'
+  tone: 'aqua' | 'purple' | 'navy' | 'pink'
   label: string
   value: string
   note: string

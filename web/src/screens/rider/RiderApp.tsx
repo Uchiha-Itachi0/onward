@@ -156,7 +156,7 @@ export function RiderApp() {
         )}
         {r.booking && (
           <div className="msg msg--card">
-            <SeatPass t={t} lang={r.lang} booking={r.booking} serverOffsetMs={offset} savedThisMonth={r.savedThisMonth} onCancel={() => void r.cancel()} />
+            <SeatPass t={t} lang={r.lang} booking={r.booking} serverOffsetMs={offset} savedThisMonth={r.savedThisMonth} onCancel={() => void r.cancel()} onRate={(v) => void r.rate(v)} />
           </div>
         )}
         {!r.booking && r.trip.from && r.trip.to && !showDrop && !r.busy && (

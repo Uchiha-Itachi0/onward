@@ -1,0 +1,53 @@
+.wake {
+  position: fixed;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #10132b;
+  color: #f5f6fb;
+  font: 500 14px/1.35 var(--font-body);
+  box-shadow: 0 18px 40px -16px rgb(16 19 43 / 0.6);
+  animation: wake-in 0.3s var(--ease-out) both;
+}
+.wake--down {
+  background: #5c1a1d;
+}
+.wake button {
+  margin-left: 4px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #10132b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wake__spin {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  border-top-color: #2bb8f0;
+  animation: wake-spin 0.8s linear infinite;
+}
+@keyframes wake-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wake-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -12px);
+  }
+}

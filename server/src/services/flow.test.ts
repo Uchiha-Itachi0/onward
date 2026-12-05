@@ -5,7 +5,7 @@ import { createClock } from '../clock'
 import { openDb } from '../db'
 import { createStore } from '../store'
 import { HttpError } from '../http'
-import { cancelBooking, createBooking } from './bookings'
+import { cancelBooking, createBooking, rateBooking } from './bookings'
 import { BOARDING_MS, OFFER_LEAD_MS, acceptOffer, checkInDriver, declineOffer, dispatchTick } from './dispatch'
 import { buildBoard } from './board'
 import { bookingView } from './views'
@@ -136,6 +136,19 @@ describe('booking → pool → dispatch', () => {
     const b = createBooking(deps, ride())
     expect(() => cancelBooking(store, b.id, randomUUID())).toThrow('not found')
     expect(cancelBooking(store, b.id, b.riderId).status).toBe('cancelled')
+  })
+
+  test('riders rate only their own ride, only once it has started, and it reaches the dashboard', async () => {
+    const { buildOps } = await import('./ops')
+    const { deps, store, clock } = setup()
+    const b = createBooking(deps, ride())
+    expect(() => rateBooking(store, b.id, b.riderId, 1)).toThrow('once it has started')
+    store.bookings.setStatusForPool(b.poolId, 'done')
+    expect(() => rateBooking(store, b.id, randomUUID(), 1)).toThrow('not found')
+    expect(rateBooking(store, b.id, b.riderId, -1).rating).toBe(-1)
+    expect(bookingView(store, store.bookings.byId(b.id)!).rating).toBe(-1)
+    expect(rateBooking(store, b.id, b.riderId, 1).rating).toBe(1)
+    expect(buildOps(store, clock, 'maan').kpis).toMatchObject({ ratingsUp: 1, ratingsDown: 0 })
   })
 })
 

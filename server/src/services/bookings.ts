@@ -127,6 +127,7 @@ export function createBooking(deps: BookingDeps, request: CreateBookingRequest, 
       meetAt,
       trainAt,
       lastMileKm,
+      rating: null,
     }
     store.bookings.insert(row)
     return row
@@ -195,4 +196,13 @@ export function cancelBooking(store: Store, bookingId: string, riderId: string):
   if (booking.status !== 'pooling' && booking.status !== 'assigned') throw new HttpError(409, 'This ride can no longer be cancelled')
   store.bookings.cancel(bookingId)
   return { ...booking, status: 'cancelled' }
+}
+
+/** Thumbs up or down from the rider, once the ride has started. Rating again replaces it. */
+export function rateBooking(store: Store, bookingId: string, riderId: string, rating: 1 | -1): BookingRow {
+  const booking = store.bookings.byId(bookingId)
+  if (!booking || booking.riderId !== riderId) throw new HttpError(404, 'Booking not found')
+  if (booking.status !== 'riding' && booking.status !== 'done') throw new HttpError(409, 'You can rate the ride once it has started')
+  store.bookings.rate(bookingId, rating)
+  return { ...booking, rating }
 }

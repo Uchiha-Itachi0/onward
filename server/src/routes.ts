@@ -20,7 +20,7 @@ import type { Store } from './store'
 import type { Places } from './services/places'
 import type { Gemini } from './services/gemini'
 import { HttpError, ok, parse } from './http'
-import { cancelBooking, createBooking, metroFareFor, stationOrThrow } from './services/bookings'
+import { cancelBooking, createBooking, rateBooking, metroFareFor, stationOrThrow } from './services/bookings'
 import { acceptOffer, authDriver, checkInDriver, declineOffer, leaveQueue, startRide } from './services/dispatch'
 import { bookingView, driverView, poolView } from './services/views'
 import { buildBoard } from './services/board'
@@ -128,6 +128,11 @@ export function createRoutes(deps: RouteDeps): Router {
     const booking = cancelBooking(store, parse(idParam, req.params.id), riderId)
     notify(booking.toStationId)
     ok(res, bookingView(store, booking))
+  })
+
+  r.post('/bookings/:id/rate', limiter(10), (req, res) => {
+    const { riderId, rating } = parse(z.object({ riderId: z.string().uuid(), rating: z.union([z.literal(1), z.literal(-1)]) }), req.body)
+    ok(res, bookingView(store, rateBooking(store, parse(idParam, req.params.id), riderId, rating)))
   })
 
   r.post('/drivers', limiter(10), (req, res) => {

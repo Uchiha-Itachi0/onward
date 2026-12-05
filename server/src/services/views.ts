@@ -64,6 +64,7 @@ export function bookingView(store: Store, booking: BookingRow): BookingView {
     trainAt: iso(booking.trainAt ?? booking.arriveAt),
     lastMileKm: booking.lastMileKm,
     savings: savingsFor(booking.meterFare, view.perRider, booking.lastMileKm),
+    rating: booking.rating === 1 || booking.rating === -1 ? booking.rating : null,
   }
 }
 

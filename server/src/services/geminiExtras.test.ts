@@ -16,7 +16,7 @@ describe('ruleProposal', () => {
   const summary = (topRiders: number | null): OpsSummary => ({
     stationId: 'maan',
     generatedAt: new Date().toISOString(),
-    kpis: { rides: 10, riders: 30, avgPool: 3, autosDispatched: 10, realRiders: 2, rupeesSaved: 400, returnTrips: 4, womenOnlyRides: 1 },
+    kpis: { rides: 10, riders: 30, avgPool: 3, autosDispatched: 10, realRiders: 2, rupeesSaved: 400, returnTrips: 4, womenOnlyRides: 1, ratingsUp: 0, ratingsDown: 0 },
     hourly: [],
     areas: [],
     hexes: [],

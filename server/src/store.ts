@@ -44,6 +44,7 @@ export interface BookingRow {
   meetAt: number | null
   trainAt: number | null
   lastMileKm: number
+  rating: number | null
 }
 
 export interface DriverRow {
@@ -131,6 +132,7 @@ export function createStore(db: DatabaseSync) {
       setStatusForPool: (poolId: string, status: BookingRow['status']) =>
         db.prepare("UPDATE bookings SET status = ? WHERE pool_id = ? AND status != 'cancelled'").run(status, poolId),
       cancel: (id: string) => update('bookings', id, { status: 'cancelled' }),
+      rate: (id: string, rating: 1 | -1) => update('bookings', id, { rating }),
       /** Bookings whose auto is served by this station: exits (from_metro) and pickups heading to it (to_metro). */
       since: (stationId: string, sinceMs: number) =>
         all<BookingRow>(

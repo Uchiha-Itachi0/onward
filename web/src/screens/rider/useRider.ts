@@ -192,6 +192,18 @@ export function useRider() {
     setBooking(null)
   }, [booking])
 
+  const rate = useCallback(
+    async (rating: 1 | -1) => {
+      if (!booking) return
+      try {
+        setBooking(await api.rate(booking.id, riderIdentity().id, rating))
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    },
+    [booking],
+  )
+
   const applyReply = useCallback(
     (reply: ChatReply) => {
       if (reply.trip) {
@@ -285,6 +297,7 @@ export function useRider() {
     booking,
     book,
     cancel,
+    rate,
     busy,
     error,
     setError,

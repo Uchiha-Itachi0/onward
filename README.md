@@ -49,10 +49,13 @@ Everything works. Typed chat uses a rule-based assistant ("from Vanaz to Maan", 
 | `/#/driver` | Auto driver | Check in at any station's stand (name + plate), see your place in line, get ride offers, accept by tap or voice |
 | `/#/board?station=maan` | Auto stand screen | Next trains, bays, queue, announcements, updated live |
 | `/#/ops?station=maan` | Maha Metro / PMPML | Last-mile demand on an H3 hex map, hourly chart, areas, feeder-bus suggestion, ask Gemini |
+| `/#/trip?id=…` | Rider's family | Live, read-only view of one ride, opened from the rider's "Share trip" link |
 
 ## Features
 - **Both directions.** Morning: the auto waits at your exit station. Evening: it picks you up at the office in time to catch a chosen train home.
 - **Women-only pools.** Riders can choose to share only with other women riders (self-declared).
+- **Safety.** Every pass has Share trip (a live link for family) and SOS 112; riders and drivers match on a pickup code.
+- **Feedback.** Riders give the ride a thumbs up or down; the dashboard shows the rating.
 - **Proof it's worth it.** Each pass shows rupees saved versus a solo auto and minutes saved versus walking, plus a monthly total.
 - **Gemini everywhere a person talks.** Riders book by voice (Gemini Live), drivers hear offers and accept by voice (Gemini Live), the exit board makes Marathi and English announcements (Gemini TTS), places come from Google Maps (Gemini grounding), and planners get a PMPML feeder-bus proposal (Gemini, structured output).
 

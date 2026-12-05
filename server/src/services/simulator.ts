@@ -126,6 +126,7 @@ export function createSimulator(deps: SimDeps, stationIds: string[]) {
               dropLabel: area.label, dropLat: lat, dropLng: lng, dropCell: latLngToCell(lat, lng, 8), lang: pick(['en', 'mr', 'hi']),
               metroFare: 0, meterFare: meter, pickupCode: '00', arrivalTrainId: `history-${hour}`, arriveAt, poolId, status: 'done', createdAt: arriveAt - 40 * 60_000,
               direction: 'from_metro', womenOnly: false, meetAt: arriveAt, trainAt: arriveAt, lastMileKm: roadKmEstimate(lngLatOf(station), area.at),
+              rating: syntheticRating(),
             })
           }
         }
@@ -162,4 +163,10 @@ export function createSimulator(deps: SimDeps, stationIds: string[]) {
 export const stationPoint = (network: Network, id: string): LngLat | null => {
   const s = findStation(network, id)[0]?.station
   return s ? lngLatOf(s) : null
+}
+
+/** About 6 in 10 simulated riders rate their ride, mostly thumbs up. */
+function syntheticRating(): 1 | -1 | null {
+  if (Math.random() > 0.6) return null
+  return Math.random() < 0.93 ? 1 : -1
 }

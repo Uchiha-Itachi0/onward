@@ -62,6 +62,10 @@ export interface RiderCopy {
   payDriver: () => string
   payHow: string
   copied: string
+  rateQ: string
+  rateThanks: string
+  rateUp: string
+  rateDown: string
 }
 
 export const COPY: Record<Lang, RiderCopy> = {
@@ -124,6 +128,10 @@ export const COPY: Record<Lang, RiderCopy> = {
     payDriver: () => 'Pay the driver when you get off',
     payHow: 'UPI or cash · fixed split, no bargaining',
     copied: 'Trip details copied',
+    rateQ: 'How was the ride?',
+    rateThanks: 'Thanks. Maha Metro sees every rating.',
+    rateUp: 'Good ride',
+    rateDown: 'Bad ride',
   },
   hi: {
     langLabel: 'हिंदी',
@@ -184,6 +192,10 @@ export const COPY: Record<Lang, RiderCopy> = {
     payDriver: () => 'उतरते समय ड्राइवर को भुगतान करें',
     payHow: 'UPI या नकद · किराया तय है, मोलभाव नहीं',
     copied: 'यात्रा की जानकारी कॉपी हुई',
+    rateQ: 'सफ़र कैसा रहा?',
+    rateThanks: 'धन्यवाद. महा मेट्रो हर रेटिंग देखता है.',
+    rateUp: 'अच्छा सफ़र',
+    rateDown: 'खराब सफ़र',
   },
   mr: {
     langLabel: 'मराठी',
@@ -244,6 +256,10 @@ export const COPY: Record<Lang, RiderCopy> = {
     payDriver: () => 'उतरताना चालकाला पैसे द्या',
     payHow: 'UPI किंवा रोख · भाडं ठरलेलं, घासाघीस नाही',
     copied: 'प्रवासाची माहिती कॉपी झाली',
+    rateQ: 'प्रवास कसा झाला?',
+    rateThanks: 'धन्यवाद. महा मेट्रो प्रत्येक रेटिंग पाहते.',
+    rateUp: 'चांगला प्रवास',
+    rateDown: 'वाईट प्रवास',
   },
 }
 

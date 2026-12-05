@@ -17,10 +17,11 @@ interface SeatPassProps {
   serverOffsetMs: number
   savedThisMonth: number
   onCancel: () => void
+  onRate: (rating: 1 | -1) => void
 }
 
 /** The live seat pass: bay or pickup, code, co-riders, fare, savings, countdown. */
-export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onCancel }: SeatPassProps) {
+export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onCancel, onRate }: SeatPassProps) {
   const now = useNow().getTime() + serverOffsetMs
   const secondsLeft = Math.max(0, Math.round((new Date(booking.meetAt).getTime() - now) / 1000))
   const toMetro = booking.direction === 'to_metro'
@@ -98,6 +99,7 @@ export function SeatPass({ t, lang, booking, serverOffsetMs, savedThisMonth, onC
           </li>
         ))}
       </ol>
+      {(booking.status === 'riding' || booking.status === 'done') && <RateRow t={t} rating={booking.rating} onRate={onRate} />}
       {cancellable && (
         <button className="pass__cancel" onClick={onCancel}>
           {t.cancel}
@@ -160,21 +162,23 @@ function SafetyBar({ t, lang, booking }: { t: RiderCopy; lang: Lang; booking: Bo
     code: booking.pickupCode,
     at: istTime(booking.meetAt),
   })
+  const link = `${window.location.origin}/#/trip?id=${booking.id}`
+  const full = `${text} ${link}`
   const share = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Onward trip', text })
+        await navigator.share({ title: 'Onward trip', text, url: link })
         return
       } catch {
         // Cancelled or unsupported: fall through to copying.
       }
     }
     try {
-      await navigator.clipboard.writeText(text)
+      await navigator.clipboard.writeText(full)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2500)
     } catch {
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
+      window.open(`https://wa.me/?text=${encodeURIComponent(full)}`, '_blank', 'noopener')
     }
   }
   const sos = () => {
@@ -189,6 +193,21 @@ function SafetyBar({ t, lang, booking }: { t: RiderCopy; lang: Lang; booking: Bo
       <button type="button" className="pass__safety-btn pass__safety-btn--sos" onClick={sos}>
         <Icon name="phone" size={16} />
         {t.sos}
+      </button>
+    </div>
+  )
+}
+
+function RateRow({ t, rating, onRate }: { t: RiderCopy; rating: BookingView['rating']; onRate: (rating: 1 | -1) => void }) {
+  if (rating !== null) return <p className="pass__rated">{t.rateThanks}</p>
+  return (
+    <div className="pass__rate">
+      <span>{t.rateQ}</span>
+      <button type="button" aria-label={t.rateUp} onClick={() => onRate(1)}>
+        👍
+      </button>
+      <button type="button" aria-label={t.rateDown} onClick={() => onRate(-1)}>
+        👎
       </button>
     </div>
   )

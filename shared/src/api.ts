@@ -87,6 +87,8 @@ export interface BookingView {
   lastMileKm: number
   /** Versus a solo auto on the meter, and versus walking the last mile. */
   savings: { rupees: number; minutesVsWalking: number }
+  /** Rider's thumbs after the ride. */
+  rating: 1 | -1 | null
 }
 
 export interface PoolView {
@@ -176,7 +178,7 @@ export interface ChatReply {
 export interface OpsSummary {
   stationId: string
   generatedAt: string
-  kpis: { rides: number; riders: number; avgPool: number; autosDispatched: number; realRiders: number; rupeesSaved: number; returnTrips: number; womenOnlyRides: number }
+  kpis: { rides: number; riders: number; avgPool: number; autosDispatched: number; realRiders: number; rupeesSaved: number; returnTrips: number; womenOnlyRides: number; ratingsUp: number; ratingsDown: number }
   hourly: { hour: number; byArea: Record<string, number> }[]
   areas: { label: string; riders: number; avgPool: number; share: number; lat: number; lng: number }[]
   hexes: { cell: string; riders: number }[]
