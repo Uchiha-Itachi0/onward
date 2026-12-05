@@ -1,0 +1,135 @@
+.citymap {
+  position: relative;
+  overflow: hidden;
+  background: #f4f5fa;
+}
+.citymap__canvas {
+  position: absolute;
+  inset: 0;
+}
+.citymap__veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--text-3);
+  background: var(--mist);
+}
+.citymap .maplibregl-ctrl-attrib {
+  font-size: 9px;
+  opacity: 0.75;
+  background: rgb(255 255 255 / 0.7);
+}
+.citymap--route .maplibregl-ctrl-attrib-inner {
+  display: none;
+}
+.citymap--route .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner {
+  display: block;
+}
+
+/* Station */
+.cm-station {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.cm-station__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--pink);
+  border: 4px solid var(--pink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: 0 0 0 4px rgb(249 28 145 / 0.2), 0 4px 10px rgb(16 19 43 / 0.25);
+}
+.cm-station__label {
+  background: var(--night);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.cm-station__label em {
+  font-style: normal;
+  color: #ff6db5;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Destination pin */
+.cm-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cm-pin > * {
+  animation: pop 0.5s 0.2s var(--ease-spring) both;
+}
+.cm-pin__label {
+  background: var(--text);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  box-shadow: var(--shadow-pink);
+}
+.cm-pin__head {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 4px solid var(--text);
+  box-shadow: 0 2px 6px rgb(16 19 43 / 0.35);
+}
+
+/* Zone labels (demand map) */
+.cm-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 5px 9px;
+  box-shadow: 0 4px 14px -4px rgb(16 19 43 / 0.35);
+  font-family: var(--font-body);
+  pointer-events: none;
+  line-height: 1.15;
+}
+.cm-zone strong {
+  font-size: 11.5px;
+  color: var(--text);
+}
+.cm-zone span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-2);
+}
+
+/* Hover tooltip */
+.cm-tip .maplibregl-popup-content {
+  background: var(--night);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lift);
+}
+.cm-tip .maplibregl-popup-tip {
+  border-top-color: var(--night) !important;
+  border-bottom-color: var(--night) !important;
+}

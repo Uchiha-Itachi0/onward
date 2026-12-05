@@ -1,0 +1,211 @@
+/* Check-in form, station picker, status and error messages */
+.d-form {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 24px;
+  animation: rise 0.5s var(--ease-out) both;
+}
+.d-form h1 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.d-form__sub {
+  margin: -6px 0 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-on-dark-2);
+}
+.d-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.d-field > span,
+.d-field > label,
+.d-field legend {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-on-dark-2);
+  padding: 0;
+  margin-bottom: 6px;
+}
+.d-field--lang legend {
+  margin-bottom: 6px;
+}
+.d-field__err {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff9aa0;
+}
+.d-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  border: 2px solid var(--night-line);
+  background: var(--night-2);
+  color: var(--text-on-dark);
+  font: inherit;
+  font-size: 17px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.d-input::placeholder {
+  color: var(--text-on-dark-3);
+}
+.d-input:focus {
+  border-color: var(--accent);
+}
+.d-input[aria-invalid='true'] {
+  border-color: var(--warn);
+}
+.d-input--plate {
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.d-picker {
+  position: relative;
+}
+.d-picker__list {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: var(--night-2);
+  border: 1px solid var(--night-line);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.45);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.d-picker__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.d-picker__list li small {
+  font-family: var(--font-deva);
+  font-weight: 500;
+  color: var(--text-on-dark-3);
+}
+.d-picker__list li.is-active,
+.d-picker__list li:hover {
+  background: var(--night-3);
+}
+.d-picker__list li[aria-selected='true'] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.d-picker__list .d-picker__none {
+  cursor: default;
+  color: var(--text-on-dark-3);
+  font-weight: 500;
+}
+
+.d-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--r-md);
+  background: var(--night-2);
+  border: 1px solid var(--night-line);
+}
+.d-seg label {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border-radius: var(--r-sm);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-on-dark-2);
+  cursor: pointer;
+}
+.d-seg label.is-on {
+  background: #fff;
+  color: var(--navy);
+}
+.d-seg label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.d-seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.d-form__go {
+  margin-top: auto;
+  width: 100%;
+  flex: none;
+}
+
+.d-status {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 20px;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  color: var(--text-on-dark-2);
+}
+.d-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: rgb(229 72 77 / 0.12);
+  border: 1px solid rgb(229 72 77 / 0.5);
+  color: var(--text-on-dark);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+.d-toast {
+  position: absolute;
+  z-index: 20;
+  left: 14px;
+  right: 14px;
+  top: 100px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--night-2);
+  border: 1px solid var(--warn);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+  font-size: 14px;
+  animation: rise 0.3s var(--ease-out) both;
+}
+.d-toast button {
+  margin-left: auto;
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}

@@ -1,0 +1,73 @@
+/* Gemini card: ask box (extends .panel--gemini in ops.css) */
+.panel--gemini button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.gem__result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gem__q {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-on-dark-3);
+}
+.gem__answer {
+  white-space: pre-line;
+}
+.gem__answer--loading {
+  color: var(--text-on-dark-2);
+  border-left-color: var(--aqua-bright);
+  animation: rise 0.4s var(--ease-out) both, gem-breathe 1.4s ease-in-out infinite alternate;
+}
+.gem__answer--error {
+  border-left-color: var(--warn);
+  color: #fff;
+}
+@keyframes gem-breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+.gem__form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 14px;
+  border-radius: var(--r-md);
+  background: rgb(255 255 255 / 0.1);
+}
+.gem__form:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--aqua-bright);
+}
+.gem__form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 0;
+  outline: none;
+}
+.gem__form input::placeholder {
+  color: var(--text-on-dark-3);
+}
+.gem__form button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  color: var(--accent);
+}
+.gem__form button:not(:disabled):hover {
+  background: rgb(255 255 255 / 0.1);
+}

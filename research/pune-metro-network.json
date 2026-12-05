@@ -1,0 +1,603 @@
+{
+  "lines": [
+    {
+      "id": "purple",
+      "name": "Purple Line",
+      "color": "#903373",
+      "termini": [
+        "PCMC",
+        "Swargate"
+      ],
+      "stations": [
+        {
+          "id": "pcmc",
+          "name": "PCMC",
+          "nameMr": "पिंपरी-चिंचवड महानगरपालिका",
+          "lat": 18.62932,
+          "lng": 73.80329,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "sant-tukaram-nagar",
+          "name": "Sant Tukaram Nagar",
+          "nameMr": "संत तुकाराम नगर",
+          "lat": 18.61452,
+          "lng": 73.81575,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "nashik-phata",
+          "name": "Nashik Phata (Bhosari)",
+          "nameMr": "नाशिक फाटा",
+          "lat": 18.6093,
+          "lng": 73.8201,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "kasarwadi",
+          "name": "Kasarwadi",
+          "nameMr": "कासारवाडी",
+          "lat": 18.59962,
+          "lng": 73.82726,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "phugewadi",
+          "name": "Phugewadi",
+          "nameMr": "फुगेवाडी",
+          "lat": 18.59111,
+          "lng": 73.83115,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "dapodi",
+          "name": "Dapodi",
+          "nameMr": "दापोडी",
+          "lat": 18.58376,
+          "lng": 73.83377,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "bopodi",
+          "name": "Bopodi",
+          "nameMr": "बोपोडी",
+          "lat": 18.56966,
+          "lng": 73.8381,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "khadki",
+          "name": "Khadki",
+          "nameMr": "खडकी",
+          "lat": 18.56226,
+          "lng": 73.84208,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "range-hills",
+          "name": "Range Hills",
+          "nameMr": "रेंज हिल्स",
+          "lat": 18.55029,
+          "lng": 73.84581,
+          "interchange": [],
+          "open": false
+        },
+        {
+          "id": "shivaji-nagar",
+          "name": "Shivaji Nagar",
+          "nameMr": "शिवाजी नगर",
+          "lat": 18.53217,
+          "lng": 73.84966,
+          "interchange": [
+            "pink"
+          ],
+          "open": true
+        },
+        {
+          "id": "district-court",
+          "name": "District Court",
+          "nameMr": "जिल्हा न्यायालय",
+          "lat": 18.52679,
+          "lng": 73.8569,
+          "interchange": [
+            "aqua",
+            "pink"
+          ],
+          "open": true
+        },
+        {
+          "id": "kasba-peth",
+          "name": "Kasba Peth",
+          "nameMr": "कसबा पेठ",
+          "lat": 18.52137,
+          "lng": 73.85962,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "mahatma-phule-mandai",
+          "name": "Mahatma Phule Mandai",
+          "nameMr": "महात्मा फुले मंडई",
+          "lat": 18.5129,
+          "lng": 73.85701,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "swargate",
+          "name": "Swargate",
+          "nameMr": "स्वारगेट",
+          "lat": 18.49975,
+          "lng": 73.85746,
+          "interchange": [],
+          "open": true
+        }
+      ]
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua Line",
+      "color": "#007cb0",
+      "termini": [
+        "Vanaz",
+        "Ramwadi"
+      ],
+      "stations": [
+        {
+          "id": "vanaz",
+          "name": "Vanaz",
+          "nameMr": "वनाझ",
+          "lat": 18.50719,
+          "lng": 73.80519,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "anand-nagar",
+          "name": "Anand Nagar",
+          "nameMr": "आनंद नगर",
+          "lat": 18.50957,
+          "lng": 73.81407,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "paud-phata",
+          "name": "Paud Phata",
+          "nameMr": "पौड फाटा",
+          "lat": 18.50888,
+          "lng": 73.82214,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "sndt-college",
+          "name": "SNDT College",
+          "nameMr": "एसएनडीटी कॉलेज",
+          "lat": 18.50736,
+          "lng": 73.82878,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "garware-college",
+          "name": "Garware College",
+          "nameMr": "गरवारे महाविद्यालय",
+          "lat": 18.51199,
+          "lng": 73.83805,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "deccan-gymkhana",
+          "name": "Deccan Gymkhana",
+          "nameMr": "डेक्कन जिमखाना",
+          "lat": 18.51645,
+          "lng": 73.84445,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "chhatrapati-sambhaji-udyan",
+          "name": "Chhatrapati Sambhaji Udyan",
+          "nameMr": "छत्रपती संभाजी उद्यान",
+          "lat": 18.52008,
+          "lng": 73.84738,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "pmc",
+          "name": "PMC",
+          "nameMr": "पुणे महानगरपालिका",
+          "lat": 18.52274,
+          "lng": 73.85335,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "district-court",
+          "name": "District Court",
+          "nameMr": "जिल्हा न्यायालय",
+          "lat": 18.52672,
+          "lng": 73.85775,
+          "interchange": [
+            "purple",
+            "pink"
+          ],
+          "open": true
+        },
+        {
+          "id": "rto-pune",
+          "name": "RTO Pune",
+          "nameMr": "आर.टी.ओ. पुणे",
+          "lat": 18.53007,
+          "lng": 73.8651,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "pune-railway-station",
+          "name": "Pune Railway Station",
+          "nameMr": "पुणे रेल्वे स्थानक",
+          "lat": 18.52976,
+          "lng": 73.87241,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "ruby-hall-clinic",
+          "name": "Ruby Hall Clinic",
+          "nameMr": "रुबी हॉल क्लिनिक",
+          "lat": 18.53272,
+          "lng": 73.87775,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "bund-garden",
+          "name": "Bund Garden",
+          "nameMr": "बंड गार्डन",
+          "lat": 18.54059,
+          "lng": 73.88344,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "yerwada",
+          "name": "Yerwada",
+          "nameMr": "येरवडा",
+          "lat": 18.5453,
+          "lng": 73.88662,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "kalyani-nagar",
+          "name": "Kalyani Nagar",
+          "nameMr": "कल्याणी नगर",
+          "lat": 18.54448,
+          "lng": 73.9057,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "ramwadi",
+          "name": "Ramwadi",
+          "nameMr": "रामवाडी",
+          "lat": 18.55703,
+          "lng": 73.90856,
+          "interchange": [],
+          "open": true
+        }
+      ]
+    },
+    {
+      "id": "pink",
+      "name": "Pink Line",
+      "color": "#F91C91",
+      "termini": [
+        "Maan",
+        "District Court"
+      ],
+      "stations": [
+        {
+          "id": "maan",
+          "name": "Maan",
+          "nameMr": "माण",
+          "lat": 18.57921,
+          "lng": 73.68802,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "maan-midc-circle-phase-2",
+          "name": "Maan - MIDC Circle, Phase II",
+          "nameMr": "माण - एमआयडीसी सर्कल फेज-२",
+          "lat": 18.58402,
+          "lng": 73.69482,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "maan-bus-depot",
+          "name": "Maan Bus Depot",
+          "nameMr": "माण बस डेपो",
+          "lat": 18.5881,
+          "lng": 73.7029,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "hinjawadi-phase-2-circle-2",
+          "name": "Hinjawadi Phase II - Circle II",
+          "nameMr": "हिंजवडी फेज-२ सर्कल-२",
+          "lat": 18.5942,
+          "lng": 73.70922,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "hinjawadi-phase-2-circle-1",
+          "name": "Hinjawadi Phase II - Circle I",
+          "nameMr": "हिंजवडी फेज-२ सर्कल-१",
+          "lat": 18.59659,
+          "lng": 73.71716,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "padmabhushan-chowk",
+          "name": "Padmabhushan Chowk",
+          "nameMr": "पद्मभूषण चौक",
+          "lat": 18.59449,
+          "lng": 73.72783,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "shivaji-maharaj-chowk-hinjawadi",
+          "name": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk, Hinjawadi",
+          "nameMr": "श्री शिवछत्रपती शिवाजी महाराज चौक हिंजवडी",
+          "lat": 18.59239,
+          "lng": 73.73736,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "hinjawadi-phase-1",
+          "name": "Hinjawadi Phase I",
+          "nameMr": "हिंजवडी फेज-१",
+          "lat": 18.59097,
+          "lng": 73.7463,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "wakad-chowk",
+          "name": "Wakad Chowk",
+          "nameMr": "वाकड चौक",
+          "lat": 18.5903,
+          "lng": 73.75756,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "sports-complex-mahalunge",
+          "name": "Shree Shiv Chhatrapati Sports Complex, Mahalunge",
+          "nameMr": "श्री शिवछत्रपती क्रीडा संकुल महाळुंगे",
+          "lat": 18.57971,
+          "lng": 73.76154,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "mitcon-balewadi",
+          "name": "Mitcon Balewadi",
+          "nameMr": "मिटकॉन बालेवाडी",
+          "lat": 18.57503,
+          "lng": 73.76606,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "rk-laxman-museum-balewadi",
+          "name": "R K Laxman Museum Balewadi",
+          "nameMr": "आर.के. लक्ष्मण संग्रहालय बालेवाडी",
+          "lat": 18.57434,
+          "lng": 73.77185,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "balewadi-high-street",
+          "name": "Balewadi High Street",
+          "nameMr": "बालेवाडी हाय स्ट्रीट",
+          "lat": 18.57051,
+          "lng": 73.77484,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "balewadi-phata",
+          "name": "Balewadi Phata",
+          "nameMr": "बालेवाडी फाटा",
+          "lat": 18.56419,
+          "lng": 73.77977,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "baner-gaon",
+          "name": "Baner Gaon",
+          "nameMr": "बाणेर गाव",
+          "lat": 18.5592,
+          "lng": 73.7906,
+          "interchange": [],
+          "open": false
+        },
+        {
+          "id": "baner-pashan-link-road",
+          "name": "Baner Pashan Link Road",
+          "nameMr": "बाणेर पाषाण जोडरस्ता",
+          "lat": 18.55496,
+          "lng": 73.79767,
+          "interchange": [],
+          "open": false
+        },
+        {
+          "id": "aundh",
+          "name": "Aundh",
+          "nameMr": "औंध",
+          "lat": 18.55031,
+          "lng": 73.80826,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "sakal-nagar",
+          "name": "Sakal Nagar",
+          "nameMr": "सकाळ नगर",
+          "lat": 18.54633,
+          "lng": 73.81967,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "savitribai-phule-pune-university",
+          "name": "Savitribai Phule Pune University",
+          "nameMr": "सावित्रीबाई फुले पुणे विद्यापीठ",
+          "lat": 18.54235,
+          "lng": 73.82717,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "bhosale-nagar",
+          "name": "Bhosale Nagar",
+          "nameMr": "भोसले नगर - आरबीआय",
+          "lat": 18.53637,
+          "lng": 73.83669,
+          "interchange": [],
+          "open": false
+        },
+        {
+          "id": "agriculture-college",
+          "name": "Agriculture College",
+          "nameMr": "कृषी महाविद्यालय",
+          "lat": 18.53301,
+          "lng": 73.84149,
+          "interchange": [],
+          "open": true
+        },
+        {
+          "id": "shivaji-nagar",
+          "name": "Shivaji Nagar",
+          "nameMr": "शिवाजी नगर",
+          "lat": 18.53043,
+          "lng": 73.84871,
+          "interchange": [
+            "purple"
+          ],
+          "open": false
+        },
+        {
+          "id": "district-court",
+          "name": "District Court",
+          "nameMr": "जिल्हा न्यायालय",
+          "lat": 18.5284,
+          "lng": 73.85601,
+          "interchange": [
+            "purple",
+            "aqua"
+          ],
+          "open": true
+        }
+      ]
+    }
+  ],
+  "fares": {
+    "description": "Maha Metro (Purple + Aqua Lines) single-journey token fare, distance-based, Rs 10 min / Rs 35 max. Slab boundaries are reconstructed from the published station-to-station fare matrix and reported fares (not an official slab notice); the 6/12/18 km boundaries are approximate. Smart-card (One Pune card) fares are ~10% lower. upToKm 999 means no upper bound. The Pink Line is run separately (PITCMRL / Puneri Metro) with its own fares: see pinkLine.",
+    "slabs": [
+      {
+        "upToKm": 2,
+        "fare": 10
+      },
+      {
+        "upToKm": 4,
+        "fare": 15
+      },
+      {
+        "upToKm": 6,
+        "fare": 20
+      },
+      {
+        "upToKm": 12,
+        "fare": 25
+      },
+      {
+        "upToKm": 18,
+        "fare": 30
+      },
+      {
+        "upToKm": 999,
+        "fare": 35
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Pune_Metro#Fares",
+    "pinkLine": {
+      "description": "Pink Line (Line 3, Puneri Metro / PITCMRL) distance-based fare, Rs 12 min / Rs 62 max, as announced before the 4 Nov 2026 launch. To be reviewed after six months. No integrated fare with Maha Metro lines; an interchange at District Court needs a separate ticket.",
+      "slabs": [
+        {
+          "upToKm": 2,
+          "fare": 12
+        },
+        {
+          "upToKm": 4,
+          "fare": 25
+        },
+        {
+          "upToKm": 8,
+          "fare": 37
+        },
+        {
+          "upToKm": 12,
+          "fare": 43
+        },
+        {
+          "upToKm": 18,
+          "fare": 49
+        },
+        {
+          "upToKm": 999,
+          "fare": 62
+        }
+      ],
+      "source": "https://www.punekarnews.in/?p=248319"
+    }
+  },
+  "frequency": {
+    "peakMinutes": 5,
+    "offPeakMinutes": 10,
+    "firstTrain": "06:00",
+    "lastTrain": "23:00",
+    "description": "Maha Metro Purple + Aqua Lines. Peak = 08:00-11:00 and 16:00-20:00. Peak headway was 6 min from Aug 2025 and is reported as ~5 min in Oct 2026; off-peak 10 min. Service 06:00-23:00 since Jan 2025 (festival days differ).",
+    "source": "https://en.wikipedia.org/wiki/Pune_Metro",
+    "pinkLine": {
+      "peakMinutes": 5,
+      "offPeakMinutes": 8,
+      "firstTrain": "06:00",
+      "lastTrain": "23:40",
+      "description": "Pink Line. Launched 4 Nov 2026 at 6/12 min; reported 5/8 min by 23 Nov 2026. First train 06:00; last train 22:30 from Maan and 23:40 from District Court.",
+      "source": "https://www.punekarnews.in/?p=249650"
+    }
+  }
+}

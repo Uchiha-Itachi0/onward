@@ -1,0 +1,201 @@
+/* Return trips, women-only pools, savings and place attribution. Extends rider.css. */
+
+/* Direction switch above the trip bar */
+.dirswitch {
+  margin: 10px 12px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: var(--mist-2);
+  position: relative;
+  z-index: 2;
+}
+.dirswitch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.dirswitch button:lang(mr),
+.dirswitch button:lang(hi) {
+  font-family: var(--font-deva);
+  font-size: 13px;
+}
+.dirswitch button svg {
+  flex: none;
+  color: var(--text-3);
+}
+.dirswitch button.is-on {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 1px 3px rgb(16 19 43 / 0.2);
+}
+.dirswitch button.is-on svg {
+  color: var(--accent);
+}
+.dirswitch button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.dirswitch button.is-on:disabled {
+  opacity: 1;
+}
+
+/* Header chip: saved this month */
+.saved-chip {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--r-pill);
+  background: var(--aqua-soft);
+  color: var(--aqua);
+  white-space: nowrap;
+}
+
+/* Drop chooser: Maps links, attribution, women-only toggle */
+.drop__maps {
+  display: inline-block;
+  margin: -4px 0 4px 46px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--aqua);
+}
+.drop__attrib {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: -4px 16px 10px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.drop__attrib a {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.drop__women {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 16px 12px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--mist);
+  cursor: pointer;
+  position: relative;
+}
+.drop__women.is-on {
+  background: var(--purple-soft);
+}
+.drop__women input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.drop__switch {
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: var(--r-pill);
+  background: var(--mist-3);
+  position: relative;
+  transition: background 0.2s;
+}
+.drop__switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(16 19 43 / 0.25);
+  transition: transform 0.2s var(--ease-out);
+}
+.drop__women.is-on .drop__switch {
+  background: var(--purple);
+}
+.drop__women.is-on .drop__switch::after {
+  transform: translateX(16px);
+}
+.drop__women input:focus-visible + .drop__switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.drop__women-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.drop__women-text strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.drop__women-text small {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.35;
+}
+
+/* Seat pass additions */
+.pass__canopy-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pass__badge {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--purple);
+  letter-spacing: 0;
+}
+.pass__auto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 55%;
+}
+.pass__auto-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pass__drop--train svg {
+  color: var(--aqua-bright);
+}
+.pass__save {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 10px 16px 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: rgb(43 184 240 / 0.12);
+  font-size: 12.5px;
+  color: var(--text-on-dark-2);
+}
+.pass__save strong {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--aqua-bright);
+}

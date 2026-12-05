@@ -1,0 +1,25 @@
+{
+  "name": "onward",
+  "private": true,
+  "description": "Onward: last-mile shared autos for Pune Metro. Workspaces: shared, server, web.",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c magenta,cyan \"npm -w @onward/server run dev\" \"npm -w onward-web run dev\"",
+    "build": "npm -w onward-web run build && npm -w @onward/server run build",
+    "start": "npm -w @onward/server run start",
+    "test": "vitest run",
+    "typecheck": "npm -w @onward/shared run typecheck && npm -w @onward/server run typecheck && npm -w onward-web run typecheck",
+    "check:gemini": "npm -w @onward/server run check:gemini"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

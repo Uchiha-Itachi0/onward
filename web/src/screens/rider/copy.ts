@@ -1,0 +1,213 @@
+import type { BookingStatus, Lang, TripDirection } from '@onward/shared'
+
+/** Words that change with the trip direction (from the metro, or to the metro going home). */
+export interface DirectionCopy {
+  option: string
+  ask: string
+  dropPin: string
+  countdown: string
+  steps: [string, string, string]
+}
+
+export interface RiderCopy {
+  langLabel: string
+  assistant: string
+  greeting: string
+  needTrip: string
+  from: string
+  to: string
+  chooseStation: string
+  searchStation: string
+  closed: string
+  change: string
+  minutes: string
+  metroFare: string
+  nextTrain: string
+  typeHere: string
+  listening: string
+  connecting: string
+  voiceHint: string
+  stopVoice: string
+  holdSeat: string
+  pinLabel: (station: string) => string
+  usePin: string
+  yourName: string
+  held: string
+  bayPending: string
+  pickupCode: string
+  ridersInAuto: (n: number) => string
+  each: string
+  cancel: string
+  status: Record<BookingStatus, string>
+  directionLabel: string
+  dir: Record<TripDirection, DirectionCopy>
+  pickupAt: (time: string, place: string) => string
+  catchTrain: (time: string, station: string) => string
+  autoLabel: string
+  autoPending: string
+  womenOnly: string
+  womenOnlyHelp: string
+  womenOnlyBadge: string
+  saveVsSolo: (rupees: number) => string
+  fasterThanWalking: (minutes: number) => string
+  savedThisMonth: (rupees: number) => string
+  savedChip: (rupees: number) => string
+  fromGoogle: string
+  openInMaps: string
+  osm: string
+}
+
+export const COPY: Record<Lang, RiderCopy> = {
+  en: {
+    langLabel: 'English',
+    assistant: 'Metro ride assistant',
+    greeting: 'Hi! Where are you travelling today? Say or type it, like “Vanaz to Maan, then Phase 3”. Or pick stations on the metro map above.',
+    needTrip: 'Pick your metro trip first.',
+    from: 'From',
+    to: 'To',
+    chooseStation: 'Choose station',
+    searchStation: 'Search 53 stations',
+    closed: 'Opening soon',
+    change: 'Change at',
+    minutes: 'min',
+    metroFare: 'Metro fare',
+    nextTrain: 'Arrives',
+    typeHere: 'Type a message',
+    listening: 'Listening… speak naturally',
+    connecting: 'Connecting to Gemini…',
+    voiceHint: 'Tap the mic and talk',
+    stopVoice: 'Stop',
+    holdSeat: 'Hold my seat',
+    pinLabel: (s) => `Pinned spot near ${s}`,
+    usePin: 'Use this spot',
+    yourName: 'Your first name (for the driver)',
+    held: 'Your seat is held',
+    bayPending: 'Bay shown before arrival',
+    pickupCode: 'Pickup code',
+    ridersInAuto: (n) => `${n} ${n === 1 ? 'rider' : 'riders'} in this auto so far`,
+    each: 'each',
+    cancel: 'Cancel ride',
+    status: { pooling: 'Finding co-riders', assigned: 'Auto assigned', boarding: 'Board now', riding: 'On the way', done: 'Done', cancelled: 'Cancelled' },
+    directionLabel: 'Trip direction',
+    dir: {
+      from_metro: { option: 'From metro → office', ask: 'Where after the station?', dropPin: 'Drop a pin instead', countdown: 'Metro reaches', steps: ['On metro', 'Exit', 'In auto'] },
+      to_metro: { option: 'To metro → home', ask: 'Where should the auto pick you up?', dropPin: 'Pin your pickup spot instead', countdown: 'Auto picks you up in', steps: ['Auto coming', 'In auto', 'At station'] },
+    },
+    pickupAt: (time, place) => `Auto picks you up at ${time} · ${place}`,
+    catchTrain: (time, station) => `Catch the ${time} train at ${station}`,
+    autoLabel: 'Your auto',
+    autoPending: 'Driver shown once assigned',
+    womenOnly: 'Share only with women riders',
+    womenOnlyHelp: 'Self-declared. Your auto may take a little longer to fill.',
+    womenOnlyBadge: 'Women only',
+    saveVsSolo: (r) => `You save ₹${r} vs a solo auto`,
+    fasterThanWalking: (m) => `${m} min faster than walking`,
+    savedThisMonth: (r) => `Saved ₹${r} with Onward this month`,
+    savedChip: (r) => `₹${r} saved`,
+    fromGoogle: 'Results from Google Maps',
+    openInMaps: 'Open in Google Maps',
+    osm: '© OpenStreetMap',
+  },
+  hi: {
+    langLabel: 'हिंदी',
+    assistant: 'मेट्रो राइड सहायक',
+    greeting: 'नमस्ते! आज कहाँ जा रहे हैं? बोलिए या लिखिए, जैसे “वनाज़ से माण, फिर फेज़ 3”. या ऊपर मेट्रो मैप से स्टेशन चुनें.',
+    needTrip: 'पहले अपनी मेट्रो यात्रा चुनें.',
+    from: 'से',
+    to: 'तक',
+    chooseStation: 'स्टेशन चुनें',
+    searchStation: '53 स्टेशन खोजें',
+    closed: 'जल्द खुलेगा',
+    change: 'बदलें',
+    minutes: 'मिनट',
+    metroFare: 'मेट्रो किराया',
+    nextTrain: 'पहुँचेगी',
+    typeHere: 'संदेश लिखें',
+    listening: 'सुन रहे हैं… आराम से बोलिए',
+    connecting: 'Gemini से जुड़ रहे हैं…',
+    voiceHint: 'माइक दबाएँ और बोलें',
+    stopVoice: 'रोकें',
+    holdSeat: 'मेरी सीट पक्की करें',
+    pinLabel: (s) => `${s} के पास चुनी जगह`,
+    usePin: 'यह जगह चुनें',
+    yourName: 'आपका नाम (ड्राइवर के लिए)',
+    held: 'आपकी सीट पक्की है',
+    bayPending: 'बे पहुँचने से पहले दिखेगा',
+    pickupCode: 'पिकअप कोड',
+    ridersInAuto: (n) => `इस ऑटो में अभी ${n} यात्री`,
+    each: 'प्रति व्यक्ति',
+    cancel: 'राइड रद्द करें',
+    status: { pooling: 'साथी ढूँढ रहे हैं', assigned: 'ऑटो तय', boarding: 'अब बैठें', riding: 'रास्ते में', done: 'पूरा', cancelled: 'रद्द' },
+    directionLabel: 'यात्रा की दिशा',
+    dir: {
+      from_metro: { option: 'मेट्रो से → ऑफ़िस', ask: 'स्टेशन के बाद कहाँ?', dropPin: 'मैप पर पिन लगाएँ', countdown: 'मेट्रो पहुँचेगी', steps: ['मेट्रो में', 'एग्ज़िट', 'ऑटो में'] },
+      to_metro: { option: 'मेट्रो तक → घर', ask: 'ऑटो आपको कहाँ से ले?', dropPin: 'पिकअप की जगह पर पिन लगाएँ', countdown: 'ऑटो आपको लेने आएगा', steps: ['ऑटो आ रहा है', 'ऑटो में', 'स्टेशन पर'] },
+    },
+    pickupAt: (time, place) => `ऑटो ${time} बजे आपको लेगा · ${place}`,
+    catchTrain: (time, station) => `${station} से ${time} की मेट्रो पकड़ें`,
+    autoLabel: 'आपका ऑटो',
+    autoPending: 'ऑटो तय होते ही ड्राइवर दिखेगा',
+    womenOnly: 'सिर्फ़ महिला यात्रियों के साथ शेयर करें',
+    womenOnlyHelp: 'यह आपकी अपनी घोषणा है. ऑटो भरने में थोड़ा ज़्यादा समय लग सकता है.',
+    womenOnlyBadge: 'सिर्फ़ महिलाएँ',
+    saveVsSolo: (r) => `अकेले ऑटो से ₹${r} की बचत`,
+    fasterThanWalking: (m) => `पैदल से ${m} मिनट जल्दी`,
+    savedThisMonth: (r) => `इस महीने Onward से ₹${r} बचाए`,
+    savedChip: (r) => `₹${r} बचे`,
+    fromGoogle: 'Google Maps से नतीजे',
+    openInMaps: 'Google Maps में खोलें',
+    osm: '© OpenStreetMap',
+  },
+  mr: {
+    langLabel: 'मराठी',
+    assistant: 'मेट्रो राइड सहाय्यक',
+    greeting: 'नमस्कार! आज कुठे जायचंय? बोला किंवा लिहा, उदा. “वनाझ ते माण, मग फेज ३”. किंवा वरच्या मेट्रो नकाशावर स्टेशन निवडा.',
+    needTrip: 'आधी मेट्रो प्रवास निवडा.',
+    from: 'पासून',
+    to: 'पर्यंत',
+    chooseStation: 'स्टेशन निवडा',
+    searchStation: '५३ स्टेशन शोधा',
+    closed: 'लवकरच सुरू',
+    change: 'बदला',
+    minutes: 'मि',
+    metroFare: 'मेट्रो भाडं',
+    nextTrain: 'पोहोचेल',
+    typeHere: 'संदेश लिहा',
+    listening: 'ऐकतोय… सहज बोला',
+    connecting: 'Gemini शी जोडतोय…',
+    voiceHint: 'माइक दाबा आणि बोला',
+    stopVoice: 'थांबा',
+    holdSeat: 'माझी सीट राखून ठेवा',
+    pinLabel: (s) => `${s} जवळची निवडलेली जागा`,
+    usePin: 'ही जागा निवडा',
+    yourName: 'तुमचं नाव (ड्रायव्हरसाठी)',
+    held: 'तुमची सीट राखीव आहे',
+    bayPending: 'पोहोचण्याआधी बे दिसेल',
+    pickupCode: 'पिकअप कोड',
+    ridersInAuto: (n) => `या रिक्षात आत्ता ${n} प्रवासी`,
+    each: 'प्रत्येकी',
+    cancel: 'राइड रद्द करा',
+    status: { pooling: 'सोबती शोधतोय', assigned: 'रिक्षा ठरली', boarding: 'आता बसा', riding: 'रस्त्यात', done: 'पूर्ण', cancelled: 'रद्द' },
+    directionLabel: 'प्रवासाची दिशा',
+    dir: {
+      from_metro: { option: 'मेट्रोपासून → ऑफिस', ask: 'स्टेशननंतर कुठे?', dropPin: 'नकाशावर पिन लावा', countdown: 'मेट्रो पोहोचेल', steps: ['मेट्रोत', 'एक्झिट', 'रिक्षात'] },
+      to_metro: { option: 'मेट्रोपर्यंत → घर', ask: 'रिक्षाने तुम्हाला कुठून घ्यायचं?', dropPin: 'पिकअपच्या जागी पिन लावा', countdown: 'रिक्षा तुम्हाला घ्यायला येईल', steps: ['रिक्षा येतेय', 'रिक्षात', 'स्टेशनवर'] },
+    },
+    pickupAt: (time, place) => `रिक्षा ${time} वाजता तुम्हाला घेईल · ${place}`,
+    catchTrain: (time, station) => `${station} वरून ${time} ची मेट्रो पकडा`,
+    autoLabel: 'तुमची रिक्षा',
+    autoPending: 'रिक्षा ठरली की ड्रायव्हर दिसेल',
+    womenOnly: 'फक्त महिला प्रवाशांसोबत शेअर करा',
+    womenOnlyHelp: 'हे तुम्ही स्वतः सांगितलेलं आहे. रिक्षा भरायला थोडा जास्त वेळ लागू शकतो.',
+    womenOnlyBadge: 'फक्त महिला',
+    saveVsSolo: (r) => `एकट्या रिक्षापेक्षा ₹${r} वाचले`,
+    fasterThanWalking: (m) => `चालण्यापेक्षा ${m} मिनिटं लवकर`,
+    savedThisMonth: (r) => `या महिन्यात Onward मुळे ₹${r} वाचले`,
+    savedChip: (r) => `₹${r} वाचले`,
+    fromGoogle: 'Google Maps वरचे निकाल',
+    openInMaps: 'Google Maps मध्ये उघडा',
+    osm: '© OpenStreetMap',
+  },
+}
+
+export const LANGS: readonly Lang[] = ['en', 'mr', 'hi']

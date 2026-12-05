@@ -1,0 +1,116 @@
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  line-height: 1;
+}
+.logo__mark {
+  flex: none;
+  border-radius: 28%;
+}
+.logo__word {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 0.78em;
+  letter-spacing: -0.045em;
+}
+.logo--dark .logo__word {
+  color: var(--text-on-dark);
+}
+.logo--light .logo__word {
+  color: var(--navy);
+}
+
+/* Number plate — the one place yellow is allowed: Indian commercial plates are yellow */
+.plate {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--plate);
+  color: #111;
+  border: 1.5px solid #111;
+  border-radius: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.plate .mono {
+  padding: 0.3em 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.plate__ind {
+  background: #1b4fb3;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.5em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0 0.3em;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.08em;
+}
+.plate--sm { font-size: 11px; }
+.plate--md { font-size: 13px; }
+.plate--lg { font-size: 18px; border-width: 2px; }
+.plate--xl { font-size: 26px; border-width: 3px; }
+
+/* Seats */
+.seats {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.seat {
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0.3;
+}
+.seat--on {
+  background: var(--accent);
+  border-color: var(--text);
+  border-width: 1.5px;
+  opacity: 1;
+  animation: pop 0.4s var(--ease-spring) both;
+}
+.seat--you {
+  background: var(--aqua);
+  border-color: var(--aqua);
+  box-shadow: 0 0 0 3px var(--aqua-soft);
+}
+
+/* Waveform */
+.wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+}
+.wave span {
+  width: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  transform-origin: center;
+}
+.wave--live span {
+  animation: wave 0.9s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  from { transform: scaleY(0.3); }
+  to { transform: scaleY(1.15); }
+}
+
+/* Demo stamp */
+.demo-stamp {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: var(--r-pill);
+  border: 1px dashed currentColor;
+  white-space: nowrap;
+}
+.demo-stamp--light { color: var(--text-3); }
+.demo-stamp--dark { color: var(--text-on-dark-3); }

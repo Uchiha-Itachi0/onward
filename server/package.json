@@ -1,0 +1,29 @@
+{
+  "name": "@onward/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"",
+    "start": "node --env-file-if-exists=.env dist/server.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:gemini": "tsx --env-file-if-exists=.env src/checkGemini.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@onward/shared": "*",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "h3-js": "^4.5.0",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2"
+  }
+}
